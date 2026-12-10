@@ -1,0 +1,281 @@
+
+/* ========================================
+   IDENTIDADE VISUAL - BLACK & GOLD
+======================================== */
+
+:root {
+    --cor-primaria: #090909;
+    --cor-secundaria: #D4AF37;
+    --cor-hover: #B8962E;
+    --cor-fundo: #141414;
+    --cor-superficie: #222222;
+    --cor-titulo: #FAF5E9;
+    --cor-texto: #A6A6A6;
+}
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Mantém o rodapé no final da página */
+main {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Destaque para navegação pelo teclado */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--cor-titulo);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.cabecalho {
+    background-color: var(--cor-primaria);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--cor-secundaria);
+}
+
+/* Identidade visual da marca */
+.logo {
+    color: var(--cor-secundaria);
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Menu de navegação */
+.navegacao {
+    display: flex;
+    gap: 25px;
+}
+
+.navegacao a {
+    color: var(--cor-titulo);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navegacao a:hover {
+    color: var(--cor-secundaria);
+}
+
+/* ========================================
+   BANNER PRINCIPAL
+======================================== */
+
+.banner {
+    min-height: 450px;
+    padding: 60px 20px;
+
+    /* Degradê escuro para valorizar o dourado */
+    background: linear-gradient(
+        135deg,
+        var(--cor-primaria),
+        var(--cor-superficie)
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.banner h1 {
+    color: var(--cor-titulo);
+    font-size: 46px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    color: var(--cor-texto);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Botão principal do cardápio */
+.btn-cardapio {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+    padding: 14px 30px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn-cardapio:hover {
+    background-color: var(--cor-hover);
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   CARDÁPIO
+======================================== */
+
+.cardapio {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.cardapio h2 {
+    color: var(--cor-titulo);
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+/* Detalhe dourado abaixo do título */
+.cardapio h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--cor-secundaria);
+    margin: 12px auto 0;
+}
+
+/* Grade responsiva para os futuros produtos */
+#lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 250px), 1fr)
+    );
+    gap: 25px;
+}
+
+/* ========================================
+   CONTATO
+======================================== */
+
+.contato {
+    background-color: var(--cor-superficie);
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.contato h2 {
+    color: var(--cor-secundaria);
+    margin-bottom: 15px;
+}
+
+.contato p {
+    color: var(--cor-texto);
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+.rodape {
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
+    padding: 25px 20px;
+    text-align: center;
+    border-top: 1px solid var(--cor-secundaria);
+}
+
+/* ========================================
+   RESPONSIVIDADE - TABLET
+======================================== */
+
+@media (max-width: 768px) {
+    .cabecalho {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navegacao {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .banner h1 {
+        font-size: 34px;
+    }
+
+    .banner p {
+        font-size: 16px;
+    }
+
+    .cardapio h2 {
+        font-size: 28px;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE - CELULAR
+======================================== */
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 24px;
+    }
+
+    .banner {
+        min-height: 320px;
+        padding: 40px 15px;
+    }
+
+    .banner h1 {
+        font-size: 28px;
+    }
+
+    .cardapio {
+        padding: 35px 15px;
+    }
+
+    .rodape {
+        font-size: 14px;
+    }
+}
+
+/* Respeita a preferência por menos animações */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none;
+    }
+
+    .btn-cardapio:hover {
+        transform: none;
+    }
+}
