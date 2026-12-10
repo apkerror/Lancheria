@@ -134,6 +134,15 @@ button:focus-visible {
     margin-bottom: 30px;
 }
 
+/* Dimensões responsivas da imagem do banner */
+.banner-imagem {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    margin-top: 30px;
+    border-radius: 8px;
+}
+
 /* Botão principal do cardápio */
 .btn-cardapio {
     background-color: var(--cor-secundaria);
