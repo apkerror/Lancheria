@@ -21,12 +21,25 @@
 
         <a href="index.html" class="logo">Lancheria</a>
 
-        <!-- Menu de navegação -->
-        <nav class="navegacao">
-            <a href="#inicio">Início</a>
-            <a href="#cardapio">Cardápio</a>
-            <a href="#contato">Contato</a>
-        </nav>
+        <!-- Menu principal de navegação -->
+        <nav class="navegacao" aria-label="Menu principal">
+
+            <!-- Acesso à página inicial -->
+            <a href="index.html" aria-current="page">Início</a>
+
+            <!-- Acesso ao cardápio e carrinho -->
+            <a href="cardapio-carrinho.html">Cardápio</a>
+
+            <!-- Acesso ao histórico de pedidos -->
+            <a href="pedidos.html">Meus pedidos</a>
+
+            <!-- Acesso à seção de contato -->
+            <a href="index.html#contato">Contato</a>
+
+            <!-- Acesso ao cadastro e autenticação -->
+            <a href="cadastro-login.html">Entrar</a>
+
+</nav>
 
     </header>
 
@@ -50,20 +63,10 @@
                 e lanches preparados especialmente para você.
             </p>
 
-            <!-- Botão de acesso ao cardápio -->
-            <a href="#cardapio" class="btn-cardapio">
+            <!-- Botão de acesso ao cardápio digital -->
+            <a href="cardapio-carrinho.html" class="btn-cardapio">
                 Explorar cardápio
             </a>
-
-        </section>
-
-        <!-- Seção do cardápio -->
-        <section id="cardapio" class="cardapio">
-
-            <h2>Nosso cardápio</h2>
-
-            <!-- Container para os produtos -->
-            <div id="lista-produtos"></div>
 
         </section>
 
