@@ -114,6 +114,15 @@ button:focus-visible {
     text-align: center;
 }
 
+/* Destaque dourado acima do título principal */
+.banner-destaque {
+    color: var(--cor-secundaria);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
 .banner h1 {
     color: var(--cor-titulo);
     font-size: 46px;
