@@ -212,9 +212,65 @@ button:focus-visible {
 .rodape {
     background-color: var(--cor-primaria);
     color: var(--cor-texto);
-    padding: 25px 20px;
-    text-align: center;
+    padding: 50px 5% 20px;
     border-top: 1px solid var(--cor-secundaria);
+}
+
+/* Organização das colunas do rodapé */
+.rodape-conteudo {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+/* Identidade visual da marca */
+.rodape-marca h2 {
+    color: var(--cor-secundaria);
+    font-size: 26px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* Títulos das colunas */
+.rodape h3 {
+    color: var(--cor-titulo);
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* Organização dos links */
+.rodape-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+/* Estilização dos links */
+.rodape-links a {
+    color: var(--cor-texto);
+    transition: color 0.3s;
+}
+
+.rodape-links a:hover {
+    color: var(--cor-secundaria);
+}
+
+/* Informações de atendimento */
+.rodape-atendimento p {
+    margin-bottom: 8px;
+}
+
+/* Área de direitos autorais */
+.rodape-direitos {
+    border-top: 1px solid var(--cor-superficie);
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 14px;
 }
 
 /* ========================================
@@ -285,5 +341,27 @@ button:focus-visible {
 
     .btn-cardapio:hover {
         transform: none;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE DO RODAPÉ
+======================================== */
+
+/* Adaptação para tablets e celulares */
+@media (max-width: 768px) {
+
+    .rodape-conteudo {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .rodape-links {
+        align-items: center;
+    }
+
+    .rodape {
+        padding: 35px 20px 20px;
     }
 }
