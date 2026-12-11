@@ -108,10 +108,19 @@ button:focus-visible {
     );
 
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
+    
+    /* Posicionamento horizontal do banner */
+    flex-direction: row;
+    text-align: left;
+    gap: 40px;
+}
+
+/* Organização do conteúdo textual */
+.banner-conteudo {
+    flex: 1;
+    max-width: 600px;
 }
 
 .banner-destaque {
@@ -151,6 +160,8 @@ button:focus-visible {
     border-radius: 6px;
     font-weight: bold;
     transition: background-color 0.3s, transform 0.3s;
+    /* Mantém o espaçamento correto do botão */
+    display: inline-block;
 }
 
 .btn-cardapio:hover {
@@ -372,5 +383,14 @@ button:focus-visible {
 
     .rodape {
         padding: 35px 20px 20px;
+    }
+}
+
+/* Posicionamento do banner em telas menores */
+@media (max-width: 768px) {
+    .banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
     }
 }
