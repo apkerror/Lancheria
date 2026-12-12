@@ -285,13 +285,41 @@ button:focus-visible {
 /* Estrutura visual dos cards */
 .destaque-card {
     background-color: var(--cor-superficie);
-    padding: 25px;
     border: 1px solid #333333;
     border-radius: 12px;
     text-align: left;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s,
+                border-color 0.3s,
+                box-shadow 0.3s;
+}
+
+/* Padronização das imagens dos produtos */
+.destaque-imagem {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+}
+
+/* Organização das informações do produto */
+.destaque-conteudo {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
     gap: 15px;
+    flex: 1;
+}
+
+/* Efeito visual em dispositivos com mouse */
+@media (hover: hover) {
+    .destaque-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--cor-secundaria);
+        box-shadow: 0 8px 25px rgba(212, 175, 55, 0.12);
+    }
 }
 
 .destaque-card h3 {
@@ -538,5 +566,36 @@ button:focus-visible {
     .btn-cardapio {
         width: 100%;
         max-width: 280px;
+    }
+}
+
+/* Responsividade dos produtos em destaque */
+@media (max-width: 480px) {
+    .destaques {
+        padding: 45px 15px;
+    }
+
+    .destaques-produtos {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .destaque-conteudo {
+        padding: 20px;
+    }
+
+    .destaque-card h3 {
+        font-size: 20px;
+    }
+}
+
+/* Respeita a preferência por menos movimentos */
+@media (prefers-reduced-motion: reduce) {
+    .destaque-card {
+        transition: none;
+    }
+
+    .destaque-card:hover {
+        transform: none;
     }
 }
