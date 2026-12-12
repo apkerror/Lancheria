@@ -157,13 +157,14 @@ button:focus-visible {
     margin-bottom: 30px;
 }
 
-/* Dimensões responsivas da imagem do banner */
+/* Estilização da fotografia gastronômica */
 .banner-imagem {
     width: 100%;
     max-width: 450px;
     height: auto;
-    margin-top: 30px;
-    border-radius: 8px;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
 }
 
 /* Botão principal de acesso ao cardápio */
