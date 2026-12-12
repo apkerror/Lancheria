@@ -1,6 +1,11 @@
-# Lancheria — Cardápio Digital
+# Brasa Nobre — Hamburgueria Artesanal
 
-Sistema web para venda de lanches, desenvolvido para atender às necessidades do estabelecimento e proporcionar uma experiência de compra simples, moderna e responsiva.
+Sistema web de venda de lanches da Brasa Nobre,
+desenvolvido para proporcionar uma experiência de
+compra moderna, elegante e responsiva.
+
+O projeto utiliza a identidade visual Black & Gold,
+integração com Firebase e versionamento Git-flow.
 
 ## Funcionalidades planejadas
 
