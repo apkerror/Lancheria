@@ -124,6 +124,7 @@ button:focus-visible {
 }
 
 .banner-destaque {
+    display: block;
     color: var(--cor-secundaria);
     font-size: 12px;
     font-weight: bold;
@@ -131,10 +132,14 @@ button:focus-visible {
     margin-bottom: 15px;
 }
 
+/* Tipografia elegante do título principal */
 .banner h1 {
     color: var(--cor-titulo);
-    font-size: 46px;
-    margin-bottom: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 54px);
+    line-height: 1.2;
+    font-weight: bold;
+    margin-bottom: 20px;
 }
 
 .banner p {
