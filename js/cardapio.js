@@ -88,7 +88,6 @@ function renderizarProdutos() {
                 <button
                     type="button"
                     class="btn-adicionar"
-                    disabled
                 >
                     Adicionar +
                 </button>

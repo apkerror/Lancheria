@@ -43,6 +43,84 @@
     font-size: 14px;
 }
 
+
+/* ========================================
+   PRODUTOS SELECIONADOS
+======================================== */
+
+/* Organização de cada item do carrinho */
+.carrinho-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #333333;
+}
+
+.carrinho-item:last-child {
+    border-bottom: none;
+}
+
+/* Imagem do produto selecionado */
+.carrinho-imagem {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+/* Informações do produto */
+.carrinho-item-info {
+    flex: 1;
+    min-width: 100px;
+}
+
+.carrinho-item-info h3 {
+    color: var(--cor-titulo);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+/* Quantidade selecionada */
+.carrinho-item-quantidade {
+    color: var(--cor-texto);
+    font-size: 12px;
+}
+
+/* Valor do produto */
+.carrinho-item-preco {
+    color: var(--cor-secundaria);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Botão de remoção do produto */
+.btn-remover {
+    background-color: transparent;
+    color: #EF6464;
+    border: 1px solid #EF6464;
+    border-radius: 5px;
+    padding: 7px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s,
+                color 0.3s;
+}
+
+.btn-remover:hover {
+    background-color: #EF6464;
+    color: var(--cor-primaria);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-remover {
+        transition: none;
+    }
+}
+
+
 /* ========================================
    RESUMO DO PEDIDO
 ======================================== */
