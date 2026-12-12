@@ -1,0 +1,23 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 100">
+
+    <!-- Chama dourada da identidade Brasa Nobre -->
+    <path
+        fill="#D4AF37"
+        fill-rule="evenodd"
+        d="M50 5
+           C62 28 85 37 79 65
+           C76 86 61 94 47 93
+           C25 92 14 76 19 57
+           C22 44 33 35 35 22
+           C40 30 42 37 42 44
+           C54 32 56 20 50 5Z
+
+           M50 48
+           C54 60 66 68 61 79
+           C58 89 42 91 37 79
+           C33 68 44 62 50 48Z"
+    />
+
+</svg>
