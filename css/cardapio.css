@@ -56,7 +56,7 @@
 }
 
 /* Grade de exibição dos produtos */
-.lista-produtos {
+#lista-produtos {
     display: grid;
     grid-template-columns: repeat(
         auto-fit,
@@ -64,6 +64,114 @@
     );
     gap: 20px;
 }
+
+
+/* ========================================
+   CARDS DOS PRODUTOS
+======================================== */
+
+.produto-card {
+    background-color: var(--cor-superficie);
+    border: 1px solid #333333;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s,
+                transform 0.3s;
+}
+
+/* Imagem do produto */
+.produto-imagem {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+}
+
+/* Organização das informações */
+.produto-conteudo {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+/* Categoria do produto */
+.produto-categoria {
+    color: var(--cor-secundaria);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Nome do produto */
+.produto-nome {
+    color: var(--cor-titulo);
+    font-size: 22px;
+}
+
+/* Descrição do produto */
+.produto-descricao {
+    color: var(--cor-texto);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Preço do produto */
+.produto-preco {
+    color: var(--cor-secundaria);
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+/* Botão de adicionar ao carrinho */
+.btn-adicionar {
+    width: 100%;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-adicionar:not(:disabled):hover {
+    background-color: var(--cor-hover);
+}
+
+/* Botão temporariamente desativado */
+.btn-adicionar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Efeito visual dos cards */
+@media (hover: hover) {
+    .produto-card:hover {
+        border-color: var(--cor-secundaria);
+        transform: translateY(-4px);
+    }
+}
+
+/* Acessibilidade das animações */
+@media (prefers-reduced-motion: reduce) {
+    .produto-card,
+    .btn-adicionar {
+        transition: none;
+    }
+
+    .produto-card:hover {
+        transform: none;
+    }
+}
+
 
 /* ========================================
    RESPONSIVIDADE DO CARDÁPIO
@@ -80,7 +188,7 @@
         padding: 35px 15px;
     }
 
-    .lista-produtos {
+    #lista-produtos {
         grid-template-columns: 1fr;
     }
 
