@@ -359,6 +359,115 @@ button:focus-visible {
 
 
 /* ========================================
+   LOCALIZAÇÃO E HORÁRIOS
+======================================== */
+
+.localizacao {
+    background-color: var(--cor-primaria);
+    padding: 70px 5%;
+    text-align: center;
+}
+
+/* Subtítulo da seção */
+.localizacao-subtitulo {
+    color: var(--cor-secundaria);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* Título principal */
+.localizacao h2 {
+    color: var(--cor-titulo);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 10px 0;
+}
+
+/* Detalhe dourado abaixo do título */
+.localizacao h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--cor-secundaria);
+    margin: 15px auto;
+}
+
+/* Descrição da seção */
+.localizacao-descricao {
+    color: var(--cor-texto);
+    margin-bottom: 40px;
+}
+
+/* Organização dos cards de informações */
+.localizacao-conteudo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Aparência dos cards */
+.localizacao-card {
+    background-color: var(--cor-superficie);
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: left;
+}
+
+/* Títulos dos cards */
+.localizacao-card h3 {
+    color: var(--cor-secundaria);
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.localizacao-card p {
+    color: var(--cor-texto);
+    margin-bottom: 12px;
+}
+
+/* Informações de endereço */
+.localizacao-card address {
+    font-style: normal;
+    color: var(--cor-titulo);
+    margin-bottom: 15px;
+}
+
+.localizacao-card .localizacao-aviso {
+    color: var(--cor-secundaria);
+    font-size: 14px;
+}
+
+/* Lista de horários */
+.lista-horarios {
+    list-style: none;
+}
+
+.lista-horarios li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #333333;
+}
+
+.lista-horarios li:last-child {
+    border-bottom: none;
+}
+
+.lista-horarios strong {
+    color: var(--cor-titulo);
+    font-weight: 500;
+}
+
+
+/* ========================================
    CONTATO
 ======================================== */
 
@@ -597,5 +706,37 @@ button:focus-visible {
 
     .destaque-card:hover {
         transform: none;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE DA LOCALIZAÇÃO
+======================================== */
+
+@media (max-width: 768px) {
+    .localizacao-conteudo {
+        grid-template-columns: 1fr;
+    }
+
+    .localizacao {
+        padding: 50px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .localizacao {
+        padding: 40px 15px;
+    }
+
+    .localizacao-card {
+        padding: 20px;
+    }
+
+    .localizacao-card h3 {
+        font-size: 20px;
+    }
+
+    .lista-horarios li {
+        font-size: 14px;
     }
 }
