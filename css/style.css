@@ -228,6 +228,108 @@ button:focus-visible {
     gap: 25px;
 }
 
+
+/* ========================================
+   PRODUTOS EM DESTAQUE
+======================================== */
+
+.destaques {
+    padding: 70px 5%;
+    text-align: center;
+    background-color: var(--cor-fundo);
+}
+
+/* Subtítulo dourado da seção */
+.destaques-subtitulo {
+    color: var(--cor-secundaria);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* Título principal */
+.destaques h2 {
+    color: var(--cor-titulo);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 10px 0;
+}
+
+/* Detalhe dourado abaixo do título */
+.destaques h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--cor-secundaria);
+    margin: 15px auto;
+}
+
+.destaques-descricao {
+    color: var(--cor-texto);
+    margin-bottom: 40px;
+}
+
+/* Organização responsiva dos produtos */
+.destaques-produtos {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 260px), 1fr)
+    );
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Estrutura visual dos cards */
+.destaque-card {
+    background-color: var(--cor-superficie);
+    padding: 25px;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.destaque-card h3 {
+    color: var(--cor-titulo);
+    font-size: 22px;
+}
+
+.destaque-card p {
+    color: var(--cor-texto);
+    font-size: 15px;
+}
+
+/* Destaque dos preços */
+.destaque-preco {
+    color: var(--cor-secundaria);
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+/* Botão de acesso ao cardápio completo */
+.btn-destaques {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 12px 25px;
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 6px;
+    color: var(--cor-secundaria);
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-destaques:hover {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+}
+
+
 /* ========================================
    CONTATO
 ======================================== */
