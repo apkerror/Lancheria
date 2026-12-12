@@ -166,21 +166,28 @@ button:focus-visible {
     border-radius: 8px;
 }
 
-/* Botão principal do cardápio */
+/* Botão principal de acesso ao cardápio */
 .btn-cardapio {
+    display: inline-block;
     background-color: var(--cor-secundaria);
     color: var(--cor-primaria);
-    padding: 14px 30px;
+    padding: 14px 32px;
+    border: 1px solid var(--cor-secundaria);
     border-radius: 6px;
     font-weight: bold;
-    transition: background-color 0.3s, transform 0.3s;
-    /* Mantém o espaçamento correto do botão */
-    display: inline-block;
+    letter-spacing: 1px;
+    transition: background-color 0.3s,
+                color 0.3s,
+                transform 0.3s,
+                box-shadow 0.3s;
 }
 
+/* Efeito visual ao passar o mouse sobre o botão */
 .btn-cardapio:hover {
-    background-color: var(--cor-hover);
+    background-color: transparent;
+    color: var(--cor-secundaria);
     transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
 }
 
 /* ========================================
