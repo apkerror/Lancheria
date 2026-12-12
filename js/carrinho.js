@@ -11,6 +11,7 @@ const itensCarrinho = document.getElementById("itens-carrinho");
 const quantidadeCarrinho = document.getElementById("quantidade-carrinho");
 const subtotalCarrinho = document.getElementById("subtotal-carrinho");
 const totalCarrinho = document.getElementById("total-carrinho");
+const btnLimpar = document.getElementById("btn-limpar");
 
 // ========================================
 // ADICIONAR PRODUTOS
@@ -58,6 +59,53 @@ function removerDoCarrinho(id) {
 }
 
 // ========================================
+// CONTROLE DE QUANTIDADES
+// ========================================
+
+function alterarQuantidade(id, valor) {
+
+    // Localiza o produto dentro do carrinho
+    const item = carrinho.find(produto => produto.id === id);
+
+    if (!item) return;
+
+    // Aumenta ou diminui a quantidade
+    item.quantidade += valor;
+
+    // Remove o produto caso a quantidade chegue a zero
+    if (item.quantidade <= 0) {
+        removerDoCarrinho(id);
+        return;
+    }
+
+    // Atualiza o carrinho e seus valores
+    renderizarCarrinho();
+}
+
+// ========================================
+// LIMPEZA DO CARRINHO
+// ========================================
+
+function limparCarrinho() {
+
+    // Impede a limpeza de um carrinho vazio
+    if (carrinho.length === 0) return;
+
+    // Solicita confirmação do cliente
+    const confirmar = window.confirm(
+        "Deseja remover todos os produtos do carrinho?"
+    );
+
+    if (!confirmar) return;
+
+    // Remove todos os produtos selecionados
+    carrinho = [];
+
+    // Atualiza a exibição e os valores
+    renderizarCarrinho();
+}
+
+// ========================================
 // RENDERIZAÇÃO DO CARRINHO
 // ========================================
 
@@ -88,7 +136,30 @@ function renderizarCarrinho() {
 
             <div class="carrinho-item-info">
                 <h3></h3>
-                <p class="carrinho-item-quantidade"></p>
+                
+                <!-- Controles de quantidade do produto -->
+                <div class="controle-quantidade">
+
+                    <button
+                        type="button"
+                        class="btn-quantidade btn-diminuir"
+                        aria-label="Diminuir quantidade"
+                    >
+                        −
+                    </button>
+
+                    <span class="carrinho-item-quantidade"></span>
+
+                    <button
+                        type="button"
+                        class="btn-quantidade btn-aumentar"
+                        aria-label="Aumentar quantidade"
+                    >
+                        +
+                    </button>
+
+                </div>
+
                 <span class="carrinho-item-preco"></span>
             </div>
 
@@ -108,12 +179,37 @@ function renderizarCarrinho() {
             item.nome;
 
         elemento.querySelector(".carrinho-item-quantidade").textContent =
-            `Quantidade: ${item.quantidade}`;
+            item.quantidade;
 
         elemento.querySelector(".carrinho-item-preco").textContent =
             formatarPreco(item.preco * item.quantidade);
 
-        // Configura o botão de remoção
+        // Localiza os botões de controle de quantidade
+        const botaoDiminuir = elemento.querySelector(".btn-diminuir");
+        const botaoAumentar = elemento.querySelector(".btn-aumentar");
+
+        // Identificação dos controles para acessibilidade
+        botaoDiminuir.setAttribute(
+            "aria-label",
+            `Diminuir quantidade de ${item.nome}`
+        );
+
+        botaoAumentar.setAttribute(
+            "aria-label",
+            `Aumentar quantidade de ${item.nome}`
+        );
+
+        // Diminui uma unidade do produto
+        botaoDiminuir.addEventListener("click", () => {
+            alterarQuantidade(item.id, -1);
+        });
+
+        // Aumenta uma unidade do produto
+        botaoAumentar.addEventListener("click", () => {
+            alterarQuantidade(item.id, 1);
+        });
+        
+            // Configura o botão de remoção
         const botaoRemover = elemento.querySelector(".btn-remover");
 
         botaoRemover.setAttribute(
@@ -152,6 +248,9 @@ function atualizarResumo() {
     quantidadeCarrinho.textContent = quantidade;
     subtotalCarrinho.textContent = formatarPreco(subtotal);
     totalCarrinho.textContent = formatarPreco(subtotal);
+    
+    // Desativa a limpeza quando não existem produtos
+    btnLimpar.disabled = carrinho.length === 0;
 }
 
 // ========================================
@@ -170,6 +269,9 @@ listaProdutos.addEventListener("click", evento => {
 
     adicionarAoCarrinho(id);
 });
+
+// Evento do botão de limpar carrinho
+btnLimpar.addEventListener("click", limparCarrinho);
 
 // Inicializa a exibição do carrinho
 renderizarCarrinho();
