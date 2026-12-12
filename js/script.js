@@ -15,8 +15,9 @@ if (cabecalho) {
 
     // Estrutura compartilhada do cabeçalho
     cabecalho.innerHTML = `
+        <!-- Identidade da marca Brasa Nobre -->
         <a href="index.html" class="logo">
-            Lancheria
+            Brasa Nobre
         </a>
 
         <nav class="navegacao" aria-label="Menu principal">
