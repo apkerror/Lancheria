@@ -1,0 +1,90 @@
+/* ========================================
+   PÁGINA DO CARDÁPIO
+======================================== */
+
+.pagina-cardapio {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 50px 5%;
+}
+
+/* Apresentação da página */
+.cardapio-apresentacao {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.cardapio-apresentacao span {
+    color: var(--cor-secundaria);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.cardapio-apresentacao h1 {
+    color: var(--cor-titulo);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 4vw, 46px);
+    margin: 10px 0;
+}
+
+.cardapio-apresentacao p {
+    color: var(--cor-texto);
+}
+
+/* Organização do cardápio e carrinho */
+.cardapio-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    align-items: start;
+    gap: 30px;
+}
+
+/* ========================================
+   ÁREA DE PRODUTOS
+======================================== */
+
+.cardapio-area {
+    min-width: 0;
+}
+
+.cardapio-area h2 {
+    color: var(--cor-titulo);
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+/* Grade de exibição dos produtos */
+.lista-produtos {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 240px), 1fr)
+    );
+    gap: 20px;
+}
+
+/* ========================================
+   RESPONSIVIDADE DO CARDÁPIO
+======================================== */
+
+@media (max-width: 900px) {
+    .cardapio-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .pagina-cardapio {
+        padding: 35px 15px;
+    }
+
+    .lista-produtos {
+        grid-template-columns: 1fr;
+    }
+
+    .cardapio-area h2 {
+        font-size: 22px;
+    }
+}

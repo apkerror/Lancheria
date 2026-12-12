@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- Configurações da página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cardápio e Carrinho | Brasa Nobre</title>
+
+    <!-- Ícone da marca -->
+    <link rel="icon" type="image/svg+xml"
+          href="assets/imagens/logo-brasa-nobre.svg">
+
+    <!-- Estilização global -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Estilização do cardápio -->
+    <link rel="stylesheet" href="css/cardapio.css">
+
+    <!-- Estilização do carrinho -->
+    <link rel="stylesheet" href="css/carrinho.css">
+</head>
+
+<body>
+
+    <!-- Atalho de acessibilidade -->
+    <a href="#conteudo-principal" class="pular-conteudo">
+        Pular para o conteúdo
+    </a>
+
+    <!-- Cabeçalho compartilhado -->
+    <header id="cabecalho-site" class="cabecalho"></header>
+
+    <!-- Conteúdo principal -->
+    <main id="conteudo-principal" class="pagina-cardapio" tabindex="-1">
+
+        <!-- Apresentação do cardápio -->
+        <section class="cardapio-apresentacao">
+            <span>ESCOLHA SEU SABOR</span>
+
+            <h1>Nosso cardápio</h1>
+
+            <p>
+                Monte seu pedido com suas especialidades favoritas.
+            </p>
+        </section>
+
+        <!-- Organização do cardápio e carrinho -->
+        <div class="cardapio-layout">
+
+            <!-- Área de produtos -->
+            <section class="cardapio-area">
+
+                <h2>Escolha seus produtos</h2>
+
+                <!-- Produtos serão inseridos pelo JavaScript -->
+                <div id="lista-produtos" class="lista-produtos">
+                    <p>Nosso cardápio estará disponível em breve.</p>
+                </div>
+
+            </section>
+
+            <!-- Área do carrinho de compras -->
+            <aside class="carrinho-area" aria-labelledby="titulo-carrinho">
+
+                <h2 id="titulo-carrinho">Seu pedido</h2>
+
+                <!-- Quantidade de produtos -->
+                <p class="carrinho-quantidade">
+                    <span id="quantidade-carrinho">0</span> itens
+                </p>
+
+                <!-- Produtos adicionados ao carrinho -->
+                <div id="itens-carrinho" class="itens-carrinho">
+
+                    <p class="carrinho-vazio">
+                        Seu carrinho está vazio.
+                    </p>
+
+                </div>
+
+                <!-- Resumo dos valores -->
+                <div class="carrinho-resumo">
+
+                    <div class="resumo-linha">
+                        <span>Subtotal</span>
+                        <span id="subtotal-carrinho">R$ 0,00</span>
+                    </div>
+
+                    <div class="resumo-linha resumo-total">
+                        <strong>Total</strong>
+                        <strong id="total-carrinho">R$ 0,00</strong>
+                    </div>
+
+                </div>
+
+                <!-- Botão de finalização do pedido -->
+                <button
+                    type="button"
+                    id="btn-finalizar"
+                    class="btn-finalizar"
+                    disabled
+                >
+                    Finalizar pedido
+                </button>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- Rodapé compartilhado -->
+    <footer id="rodape-site" class="rodape"></footer>
+
+    <!-- Funcionalidades globais -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
