@@ -881,3 +881,112 @@ button:focus-visible {
         transition: none;
     }
 }
+
+
+/* ========================================
+   REFINAMENTO GERAL DA PÁGINA INICIAL
+======================================== */
+
+/* Padronização do espaçamento vertical das seções */
+.destaques,
+.localizacao,
+.contato {
+    padding-block: clamp(40px, 6vw, 70px);
+}
+
+/* Limita a largura das descrições das seções */
+.destaques-descricao,
+.localizacao-descricao,
+.contato-descricao {
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+}
+
+/* Evita problemas de alinhamento no cabeçalho */
+.cabecalho {
+    flex-wrap: wrap;
+}
+
+.navegacao {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+/* Melhora o alinhamento dos links de navegação */
+.navegacao a {
+    white-space: nowrap;
+}
+
+/* Evita que as imagens ultrapassem seus containers */
+img {
+    max-width: 100%;
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+/* Mantém o atalho oculto até receber foco */
+.pular-conteudo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+    padding: 12px 20px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+    border-radius: 6px;
+    font-weight: bold;
+    transform: translateY(-200%);
+}
+
+/* Exibe o atalho durante a navegação pelo teclado */
+.pular-conteudo:focus {
+    transform: translateY(0);
+}
+
+/* ========================================
+   AJUSTES FINAIS DE RESPONSIVIDADE
+======================================== */
+
+/* Tablets e telas intermediárias */
+@media (max-width: 1024px) {
+    .cabecalho {
+        justify-content: center;
+    }
+
+    .navegacao {
+        justify-content: center;
+        gap: 18px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    .navegacao {
+        gap: 12px;
+    }
+
+    .navegacao a {
+        font-size: 14px;
+    }
+
+    .logo {
+        font-size: 22px;
+        letter-spacing: 1px;
+    }
+
+    .logo-imagem {
+        width: 32px;
+        height: 32px;
+    }
+
+    .destaques-descricao,
+    .localizacao-descricao,
+    .contato-descricao {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+}
