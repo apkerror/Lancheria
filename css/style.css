@@ -471,20 +471,130 @@ button:focus-visible {
    CONTATO
 ======================================== */
 
+
+/* ========================================
+   CONTATO E ATENDIMENTO
+======================================== */
+
 .contato {
-    background-color: var(--cor-superficie);
-    padding: 45px 20px;
+    background-color: var(--cor-fundo);
+    padding: 70px 5%;
     text-align: center;
 }
 
-.contato h2 {
+/* Subtítulo dourado */
+.contato-subtitulo {
     color: var(--cor-secundaria);
-    margin-bottom: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
 }
 
-.contato p {
-    color: var(--cor-texto);
+/* Título principal da seção */
+.contato h2 {
+    color: var(--cor-titulo);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 10px 0;
 }
+
+/* Detalhe dourado abaixo do título */
+.contato h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--cor-secundaria);
+    margin: 15px auto;
+}
+
+/* Descrição da seção */
+.contato-descricao {
+    color: var(--cor-texto);
+    margin-bottom: 40px;
+}
+
+/* Organização dos canais de atendimento */
+.contato-conteudo {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 260px), 1fr)
+    );
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Estrutura visual dos cards */
+.contato-card {
+    background-color: var(--cor-superficie);
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: border-color 0.3s,
+                box-shadow 0.3s;
+}
+
+/* Títulos dos canais de atendimento */
+.contato-card h3 {
+    color: var(--cor-secundaria);
+    font-size: 22px;
+}
+
+/* Descrição dos canais */
+.contato-card p {
+    color: var(--cor-texto);
+    font-size: 15px;
+}
+
+/* Botões de atendimento */
+.btn-contato {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--cor-secundaria);
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 6px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-weight: bold;
+    margin-top: auto;
+    cursor: pointer;
+    transition: background-color 0.3s,
+                color 0.3s;
+}
+
+/* Efeito dos botões ativos */
+.btn-contato:not(:disabled):hover {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+}
+
+/* Aparência dos botões indisponíveis */
+.btn-contato:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Destaque visual dos cards */
+@media (hover: hover) {
+    .contato-card:hover {
+        border-color: var(--cor-secundaria);
+        box-shadow: 0 8px 25px rgba(212, 175, 55, 0.1);
+    }
+}
+
+/* Aviso provisório */
+.contato-aviso {
+    color: var(--cor-texto);
+    font-size: 14px;
+    margin-top: 30px;
+}
+
 
 /* ========================================
    RODAPÉ
@@ -738,5 +848,36 @@ button:focus-visible {
 
     .lista-horarios li {
         font-size: 14px;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE DO CONTATO
+======================================== */
+
+@media (max-width: 480px) {
+    .contato {
+        padding: 40px 15px;
+    }
+
+    .contato-conteudo {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contato-card {
+        padding: 25px 20px;
+    }
+
+    .btn-contato {
+        width: 100%;
+    }
+}
+
+/* Respeita a preferência por menos animações */
+@media (prefers-reduced-motion: reduce) {
+    .contato-card,
+    .btn-contato {
+        transition: none;
     }
 }
