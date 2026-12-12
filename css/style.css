@@ -159,7 +159,7 @@ button:focus-visible {
 
 /* Estilização da fotografia gastronômica */
 .banner-imagem {
-    width: 100%;
+    width: 45%;
     max-width: 450px;
     height: auto;
     border-radius: 16px;
@@ -408,11 +408,33 @@ button:focus-visible {
     }
 }
 
-/* Posicionamento do banner em telas menores */
+/* Responsividade do banner */
 @media (max-width: 768px) {
     .banner {
         flex-direction: column;
         text-align: center;
         gap: 25px;
+    }
+
+    .banner-conteudo {
+        width: 100%;
+    }
+
+    .banner-imagem {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+/* Ajustes para celulares menores */
+@media (max-width: 480px) {
+    .banner-destaque {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .btn-cardapio {
+        width: 100%;
+        max-width: 280px;
     }
 }
