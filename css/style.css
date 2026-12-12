@@ -74,6 +74,15 @@ button:focus-visible {
     font-weight: bold;
     letter-spacing: 2px;
     text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Dimensões do logotipo */
+.logo-imagem {
+    width: 40px;
+    height: 40px;
 }
 
 /* Menu de navegação */
@@ -108,13 +117,23 @@ button:focus-visible {
     );
 
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
+    
+    /* Posicionamento horizontal do banner */
+    flex-direction: row;
+    text-align: left;
+    gap: 40px;
+}
+
+/* Organização do conteúdo textual */
+.banner-conteudo {
+    flex: 1;
+    max-width: 600px;
 }
 
 .banner-destaque {
+    display: block;
     color: var(--cor-secundaria);
     font-size: 12px;
     font-weight: bold;
@@ -122,10 +141,14 @@ button:focus-visible {
     margin-bottom: 15px;
 }
 
+/* Tipografia elegante do título principal */
 .banner h1 {
     color: var(--cor-titulo);
-    font-size: 46px;
-    margin-bottom: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 54px);
+    line-height: 1.2;
+    font-weight: bold;
+    margin-bottom: 20px;
 }
 
 .banner p {
@@ -134,28 +157,38 @@ button:focus-visible {
     margin-bottom: 30px;
 }
 
-/* Dimensões responsivas da imagem do banner */
+/* Estilização da fotografia gastronômica */
 .banner-imagem {
-    width: 100%;
+    width: 45%;
     max-width: 450px;
     height: auto;
-    margin-top: 30px;
-    border-radius: 8px;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
 }
 
-/* Botão principal do cardápio */
+/* Botão principal de acesso ao cardápio */
 .btn-cardapio {
+    display: inline-block;
     background-color: var(--cor-secundaria);
     color: var(--cor-primaria);
-    padding: 14px 30px;
+    padding: 14px 32px;
+    border: 1px solid var(--cor-secundaria);
     border-radius: 6px;
     font-weight: bold;
-    transition: background-color 0.3s, transform 0.3s;
+    letter-spacing: 1px;
+    transition: background-color 0.3s,
+                color 0.3s,
+                transform 0.3s,
+                box-shadow 0.3s;
 }
 
+/* Efeito visual ao passar o mouse sobre o botão */
 .btn-cardapio:hover {
-    background-color: var(--cor-hover);
+    background-color: transparent;
+    color: var(--cor-secundaria);
     transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
 }
 
 /* ========================================
@@ -195,24 +228,373 @@ button:focus-visible {
     gap: 25px;
 }
 
+
+/* ========================================
+   PRODUTOS EM DESTAQUE
+======================================== */
+
+.destaques {
+    padding: 70px 5%;
+    text-align: center;
+    background-color: var(--cor-fundo);
+}
+
+/* Subtítulo dourado da seção */
+.destaques-subtitulo {
+    color: var(--cor-secundaria);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* Título principal */
+.destaques h2 {
+    color: var(--cor-titulo);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 10px 0;
+}
+
+/* Detalhe dourado abaixo do título */
+.destaques h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--cor-secundaria);
+    margin: 15px auto;
+}
+
+.destaques-descricao {
+    color: var(--cor-texto);
+    margin-bottom: 40px;
+}
+
+/* Organização responsiva dos produtos */
+.destaques-produtos {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 260px), 1fr)
+    );
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Estrutura visual dos cards */
+.destaque-card {
+    background-color: var(--cor-superficie);
+    border: 1px solid #333333;
+    border-radius: 12px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s,
+                border-color 0.3s,
+                box-shadow 0.3s;
+}
+
+/* Padronização das imagens dos produtos */
+.destaque-imagem {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+}
+
+/* Organização das informações do produto */
+.destaque-conteudo {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+}
+
+/* Efeito visual em dispositivos com mouse */
+@media (hover: hover) {
+    .destaque-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--cor-secundaria);
+        box-shadow: 0 8px 25px rgba(212, 175, 55, 0.12);
+    }
+}
+
+.destaque-card h3 {
+    color: var(--cor-titulo);
+    font-size: 22px;
+}
+
+.destaque-card p {
+    color: var(--cor-texto);
+    font-size: 15px;
+}
+
+/* Destaque dos preços */
+.destaque-preco {
+    color: var(--cor-secundaria);
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+/* Botão de acesso ao cardápio completo */
+.btn-destaques {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 12px 25px;
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 6px;
+    color: var(--cor-secundaria);
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-destaques:hover {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+}
+
+
+/* ========================================
+   LOCALIZAÇÃO E HORÁRIOS
+======================================== */
+
+.localizacao {
+    background-color: var(--cor-primaria);
+    padding: 70px 5%;
+    text-align: center;
+}
+
+/* Subtítulo da seção */
+.localizacao-subtitulo {
+    color: var(--cor-secundaria);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* Título principal */
+.localizacao h2 {
+    color: var(--cor-titulo);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 10px 0;
+}
+
+/* Detalhe dourado abaixo do título */
+.localizacao h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--cor-secundaria);
+    margin: 15px auto;
+}
+
+/* Descrição da seção */
+.localizacao-descricao {
+    color: var(--cor-texto);
+    margin-bottom: 40px;
+}
+
+/* Organização dos cards de informações */
+.localizacao-conteudo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Aparência dos cards */
+.localizacao-card {
+    background-color: var(--cor-superficie);
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: left;
+}
+
+/* Títulos dos cards */
+.localizacao-card h3 {
+    color: var(--cor-secundaria);
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.localizacao-card p {
+    color: var(--cor-texto);
+    margin-bottom: 12px;
+}
+
+/* Informações de endereço */
+.localizacao-card address {
+    font-style: normal;
+    color: var(--cor-titulo);
+    margin-bottom: 15px;
+}
+
+.localizacao-card .localizacao-aviso {
+    color: var(--cor-secundaria);
+    font-size: 14px;
+}
+
+/* Lista de horários */
+.lista-horarios {
+    list-style: none;
+}
+
+.lista-horarios li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #333333;
+}
+
+.lista-horarios li:last-child {
+    border-bottom: none;
+}
+
+.lista-horarios strong {
+    color: var(--cor-titulo);
+    font-weight: 500;
+}
+
+
 /* ========================================
    CONTATO
 ======================================== */
 
+
+/* ========================================
+   CONTATO E ATENDIMENTO
+======================================== */
+
 .contato {
-    background-color: var(--cor-superficie);
-    padding: 45px 20px;
+    background-color: var(--cor-fundo);
+    padding: 70px 5%;
     text-align: center;
 }
 
-.contato h2 {
+/* Subtítulo dourado */
+.contato-subtitulo {
     color: var(--cor-secundaria);
-    margin-bottom: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
 }
 
-.contato p {
-    color: var(--cor-texto);
+/* Título principal da seção */
+.contato h2 {
+    color: var(--cor-titulo);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 10px 0;
 }
+
+/* Detalhe dourado abaixo do título */
+.contato h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--cor-secundaria);
+    margin: 15px auto;
+}
+
+/* Descrição da seção */
+.contato-descricao {
+    color: var(--cor-texto);
+    margin-bottom: 40px;
+}
+
+/* Organização dos canais de atendimento */
+.contato-conteudo {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 260px), 1fr)
+    );
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Estrutura visual dos cards */
+.contato-card {
+    background-color: var(--cor-superficie);
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    transition: border-color 0.3s,
+                box-shadow 0.3s;
+}
+
+/* Títulos dos canais de atendimento */
+.contato-card h3 {
+    color: var(--cor-secundaria);
+    font-size: 22px;
+}
+
+/* Descrição dos canais */
+.contato-card p {
+    color: var(--cor-texto);
+    font-size: 15px;
+}
+
+/* Botões de atendimento */
+.btn-contato {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--cor-secundaria);
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 6px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-weight: bold;
+    margin-top: auto;
+    cursor: pointer;
+    transition: background-color 0.3s,
+                color 0.3s;
+}
+
+/* Efeito dos botões ativos */
+.btn-contato:not(:disabled):hover {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+}
+
+/* Aparência dos botões indisponíveis */
+.btn-contato:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Destaque visual dos cards */
+@media (hover: hover) {
+    .contato-card:hover {
+        border-color: var(--cor-secundaria);
+        box-shadow: 0 8px 25px rgba(212, 175, 55, 0.1);
+    }
+}
+
+/* Aviso provisório */
+.contato-aviso {
+    color: var(--cor-texto);
+    font-size: 14px;
+    margin-top: 30px;
+}
+
 
 /* ========================================
    RODAPÉ
@@ -372,5 +754,239 @@ button:focus-visible {
 
     .rodape {
         padding: 35px 20px 20px;
+    }
+}
+
+/* Responsividade do banner */
+@media (max-width: 768px) {
+    .banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .banner-conteudo {
+        width: 100%;
+    }
+
+    .banner-imagem {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+/* Ajustes para celulares menores */
+@media (max-width: 480px) {
+    .banner-destaque {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .btn-cardapio {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+/* Responsividade dos produtos em destaque */
+@media (max-width: 480px) {
+    .destaques {
+        padding: 45px 15px;
+    }
+
+    .destaques-produtos {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .destaque-conteudo {
+        padding: 20px;
+    }
+
+    .destaque-card h3 {
+        font-size: 20px;
+    }
+}
+
+/* Respeita a preferência por menos movimentos */
+@media (prefers-reduced-motion: reduce) {
+    .destaque-card {
+        transition: none;
+    }
+
+    .destaque-card:hover {
+        transform: none;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE DA LOCALIZAÇÃO
+======================================== */
+
+@media (max-width: 768px) {
+    .localizacao-conteudo {
+        grid-template-columns: 1fr;
+    }
+
+    .localizacao {
+        padding: 50px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .localizacao {
+        padding: 40px 15px;
+    }
+
+    .localizacao-card {
+        padding: 20px;
+    }
+
+    .localizacao-card h3 {
+        font-size: 20px;
+    }
+
+    .lista-horarios li {
+        font-size: 14px;
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE DO CONTATO
+======================================== */
+
+@media (max-width: 480px) {
+    .contato {
+        padding: 40px 15px;
+    }
+
+    .contato-conteudo {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contato-card {
+        padding: 25px 20px;
+    }
+
+    .btn-contato {
+        width: 100%;
+    }
+}
+
+/* Respeita a preferência por menos animações */
+@media (prefers-reduced-motion: reduce) {
+    .contato-card,
+    .btn-contato {
+        transition: none;
+    }
+}
+
+
+/* ========================================
+   REFINAMENTO GERAL DA PÁGINA INICIAL
+======================================== */
+
+/* Padronização do espaçamento vertical das seções */
+.destaques,
+.localizacao,
+.contato {
+    padding-block: clamp(40px, 6vw, 70px);
+}
+
+/* Limita a largura das descrições das seções */
+.destaques-descricao,
+.localizacao-descricao,
+.contato-descricao {
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+}
+
+/* Evita problemas de alinhamento no cabeçalho */
+.cabecalho {
+    flex-wrap: wrap;
+}
+
+.navegacao {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+/* Melhora o alinhamento dos links de navegação */
+.navegacao a {
+    white-space: nowrap;
+}
+
+/* Evita que as imagens ultrapassem seus containers */
+img {
+    max-width: 100%;
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+/* Mantém o atalho oculto até receber foco */
+.pular-conteudo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+    padding: 12px 20px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+    border-radius: 6px;
+    font-weight: bold;
+    transform: translateY(-200%);
+}
+
+/* Exibe o atalho durante a navegação pelo teclado */
+.pular-conteudo:focus {
+    transform: translateY(0);
+}
+
+/* ========================================
+   AJUSTES FINAIS DE RESPONSIVIDADE
+======================================== */
+
+/* Tablets e telas intermediárias */
+@media (max-width: 1024px) {
+    .cabecalho {
+        justify-content: center;
+    }
+
+    .navegacao {
+        justify-content: center;
+        gap: 18px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    .navegacao {
+        gap: 12px;
+    }
+
+    .navegacao a {
+        font-size: 14px;
+    }
+
+    .logo {
+        font-size: 22px;
+        letter-spacing: 1px;
+    }
+
+    .logo-imagem {
+        width: 32px;
+        height: 32px;
+    }
+
+    .destaques-descricao,
+    .localizacao-descricao,
+    .contato-descricao {
+        font-size: 14px;
+        margin-bottom: 25px;
     }
 }
