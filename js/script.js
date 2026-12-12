@@ -15,8 +15,15 @@ if (cabecalho) {
 
     // Estrutura compartilhada do cabeçalho
     cabecalho.innerHTML = `
+        <!-- Identidade da marca Brasa Nobre -->
+        <!-- Logotipo e nome da marca -->
         <a href="index.html" class="logo">
-            Lancheria
+            <img
+                src="assets/imagens/logo-brasa-nobre.svg"
+                alt=""
+                class="logo-imagem"
+            >
+            <span>Brasa Nobre</span>
         </a>
 
         <nav class="navegacao" aria-label="Menu principal">
@@ -69,8 +76,8 @@ if (rodape) {
 
             <!-- Identidade da lancheria -->
             <div class="rodape-marca">
-                <h2>Lancheria</h2>
-                <p>Qualidade e sabor em cada detalhe.</p>
+                <h2>Brasa Nobre</h2>
+                <p>Excelência em cada mordida.</p>
             </div>
 
             <!-- Links de navegação -->
@@ -96,7 +103,7 @@ if (rodape) {
         <!-- Direitos autorais -->
         <div class="rodape-direitos">
             <p>
-                &copy; ${anoAtual} Lancheria.
+                &copy; ${anoAtual} Brasa Nobre.
                 Todos os direitos reservados.
             </p>
         </div>
