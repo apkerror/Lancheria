@@ -16,8 +16,14 @@ if (cabecalho) {
     // Estrutura compartilhada do cabeçalho
     cabecalho.innerHTML = `
         <!-- Identidade da marca Brasa Nobre -->
+        <!-- Logotipo e nome da marca -->
         <a href="index.html" class="logo">
-            Brasa Nobre
+            <img
+                src="assets/imagens/logo-brasa-nobre.svg"
+                alt=""
+                class="logo-imagem"
+            >
+            <span>Brasa Nobre</span>
         </a>
 
         <nav class="navegacao" aria-label="Menu principal">
