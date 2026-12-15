@@ -1,0 +1,26 @@
+
+// ========================================
+// CONFIGURAÇÃO DO FIREBASE
+// ========================================
+
+// Importa o SDK do Firebase
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+// Configurações do projeto Brasa Nobre
+const firebaseConfig = {
+    apiKey: "AIzaSyBrH1Q1DuPQ6GiVzWpTFn-84YRfGzUdV78",
+    authDomain: "lancheria-brasa-nobre.firebaseapp.com",
+    projectId: "lancheria-brasa-nobre",
+    storageBucket: "lancheria-brasa-nobre.firebasestorage.app",
+    messagingSenderId: "1094220185601",
+    appId: "1:1094220185601:web:0727dc7082e03d38d90000"
+};
+
+// Inicializa o Firebase
+const app = initializeApp(firebaseConfig);
+
+// Disponibiliza o Firebase para outros arquivos
+export { app };
+
+// Confirma a inicialização no console
+console.log("Firebase inicializado com sucesso!", app.name);
