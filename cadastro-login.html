@@ -47,8 +47,37 @@
 
         </section>
 
+        <!-- Área exibida para clientes autenticados -->
+        <section id="sessao-cliente" class="sessao-cliente" hidden>
+
+            <h2>Minha conta</h2>
+
+            <!-- Identificação do cliente -->
+            <p id="cliente-email"></p>
+
+            <p class="mensagem-sucesso">
+                Você está conectado.
+            </p>
+
+            <!-- Acesso ao cardápio -->
+            <a href="cardapio-carrinho.html" class="btn-autenticacao">
+                Explorar cardápio
+            </a>
+
+            <!-- Encerramento da sessão -->
+            <button type="button" id="btn-sair" class="btn-sair">
+                Sair da conta
+            </button>
+
+            <!-- Mensagens da sessão -->
+            <p id="mensagem-sessao"
+            class="mensagem-formulario"
+            role="status"></p>
+
+        </section>
+
         <!-- Container dos formulários -->
-        <div class="autenticacao-layout">
+        <div id="autenticacao-layout" class="autenticacao-layout"></div>
 
             <!-- Área de login -->
             <section class="autenticacao-card">
@@ -94,6 +123,7 @@
                             type="button"
                             id="btn-recuperar-senha"
                             class="btn-recuperar-senha"
+                            disabled
                         >
                             Esqueci minha senha
                         </button>
@@ -231,6 +261,8 @@
 
     <!-- Funcionalidades de autenticação -->
 <script type="module" src="js/autenticacao.js"></script>
+<!-- Gerenciamento da sessão do cliente -->
+<script type="module" src="js/sessao.js"></script>
 
 </body>
 

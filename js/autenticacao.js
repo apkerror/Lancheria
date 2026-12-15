@@ -6,10 +6,13 @@
 // Importa a autenticação configurada no projeto
 import { auth } from "./firebase.js";
 
-// Importa as funções de cadastro e atualização do perfil
+// Importa as funções de autenticação do Firebase
 import {
     createUserWithEmailAndPassword,
-    updateProfile
+    updateProfile,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 // ========================================
@@ -19,6 +22,18 @@ import {
 const formCadastro = document.getElementById("form-cadastro");
 const mensagemCadastro = document.getElementById("mensagem-cadastro");
 const camposCadastro = formCadastro.querySelector("fieldset");
+
+// Elementos do formulário de login
+const formLogin = document.getElementById("form-login");
+const mensagemLogin = document.getElementById("mensagem-login");
+const camposLogin = formLogin.querySelector("fieldset");
+
+// Elementos da sessão do cliente
+const autenticacaoLayout = document.getElementById("autenticacao-layout");
+const sessaoCliente = document.getElementById("sessao-cliente");
+const clienteEmail = document.getElementById("cliente-email");
+const mensagemSessao = document.getElementById("mensagem-sessao");
+const btnSair = document.getElementById("btn-sair");
 
 // ========================================
 // MENSAGENS DO FORMULÁRIO
@@ -140,7 +155,7 @@ formCadastro.addEventListener("submit", async (evento) => {
 
         // Exibe a confirmação do cadastro
         exibirMensagem(
-            mensagemCadastro,
+            mensagemSessao,
             `Conta criada com sucesso! Bem-vindo(a), ${nome}.`,
             "sucesso"
         );
@@ -153,7 +168,7 @@ formCadastro.addEventListener("submit", async (evento) => {
         // Trata falhas após a criação da conta
         if (contaCriada) {
             exibirMensagem(
-                mensagemCadastro,
+                mensagemSessao,
                 "Conta criada, mas não foi possível salvar seu nome.",
                 "erro"
             );
@@ -173,9 +188,147 @@ formCadastro.addEventListener("submit", async (evento) => {
     } finally {
 
         // Permite nova tentativa somente se a conta não foi criada
-        camposCadastro.disabled = contaCriada;
+        camposCadastro.disabled = Boolean(auth.currentUser);
     }
 });
 
-// Habilita o formulário após carregar a lógica de cadastro
-camposCadastro.disabled = false;
+
+// ========================================
+// LOGIN DE CLIENTES
+// ========================================
+
+formLogin.addEventListener("submit", async (evento) => {
+
+    // Impede o envio tradicional do formulário
+    evento.preventDefault();
+
+    const email = document.getElementById("login-email").value.trim();
+    const senha = document.getElementById("login-senha").value;
+
+    // Valida os campos obrigatórios
+    if (!email || !senha) {
+        exibirMensagem(
+            mensagemLogin,
+            "Preencha o e-mail e a senha.",
+            "erro"
+        );
+        return;
+    }
+
+    // Impede tentativas duplicadas
+    camposLogin.disabled = true;
+
+    mensagemLogin.classList.remove(
+        "mensagem-erro",
+        "mensagem-sucesso"
+    );
+
+    mensagemLogin.textContent = "Entrando...";
+
+    try {
+
+        // Autentica o cliente no Firebase
+        await signInWithEmailAndPassword(
+            auth,
+            email,
+            senha
+        );
+
+        // Limpa o formulário após o login
+        formLogin.reset();
+        mensagemLogin.textContent = "";
+
+    } catch (erro) {
+
+        // Mensagem padrão para credenciais inválidas
+        let mensagem = "Não foi possível entrar. Verifique seu e-mail e senha.";
+
+        if (erro.code === "auth/network-request-failed") {
+            mensagem = "Verifique sua conexão com a internet.";
+        }
+
+        if (erro.code === "auth/too-many-requests") {
+            mensagem = "Muitas tentativas. Tente novamente mais tarde.";
+        }
+
+        exibirMensagem(mensagemLogin, mensagem, "erro");
+
+        console.error("Erro no login:", erro.code);
+
+    } finally {
+
+        // Mantém o formulário bloqueado se estiver autenticado
+        camposLogin.disabled = Boolean(auth.currentUser);
+    }
+});
+
+// ========================================
+// LOGOUT DO CLIENTE
+// ========================================
+
+btnSair.addEventListener("click", async () => {
+
+    // Impede cliques duplicados
+    btnSair.disabled = true;
+
+    try {
+
+        // Encerra a sessão no Firebase
+        await signOut(auth);
+
+    } catch (erro) {
+
+        exibirMensagem(
+            mensagemSessao,
+            "Não foi possível sair da conta.",
+            "erro"
+        );
+
+        console.error("Erro no logout:", erro.code);
+
+    } finally {
+
+        btnSair.disabled = false;
+    }
+});
+
+// ========================================
+// MONITORAMENTO DA AUTENTICAÇÃO
+// ========================================
+
+// Identifica se existe um cliente autenticado
+onAuthStateChanged(auth, usuario => {
+
+    if (usuario) {
+
+        // Oculta os formulários de cadastro e login
+        autenticacaoLayout.hidden = true;
+
+        // Exibe a área do cliente
+        sessaoCliente.hidden = false;
+
+        // Identifica o cliente pelo e-mail
+        clienteEmail.textContent = usuario.email;
+
+        camposLogin.disabled = true;
+        camposCadastro.disabled = true;
+
+    } else {
+
+        // Oculta a área do cliente
+        sessaoCliente.hidden = true;
+
+        // Exibe os formulários novamente
+        autenticacaoLayout.hidden = false;
+
+        clienteEmail.textContent = "";
+        mensagemSessao.textContent = "";
+        mensagemLogin.textContent = "";
+        mensagemCadastro.textContent = "";
+
+        // Habilita os formulários
+        camposLogin.disabled = false;
+        camposCadastro.disabled = false;
+    }
+});
+
