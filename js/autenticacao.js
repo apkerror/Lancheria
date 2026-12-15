@@ -12,7 +12,8 @@ import {
     updateProfile,
     signInWithEmailAndPassword,
     signOut,
-    onAuthStateChanged
+    onAuthStateChanged,
+    sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 // ========================================
@@ -34,6 +35,8 @@ const sessaoCliente = document.getElementById("sessao-cliente");
 const clienteEmail = document.getElementById("cliente-email");
 const mensagemSessao = document.getElementById("mensagem-sessao");
 const btnSair = document.getElementById("btn-sair");
+// Botão de recuperação de senha
+const btnRecuperarSenha = document.getElementById("btn-recuperar-senha");
 
 // ========================================
 // MENSAGENS DO FORMULÁRIO
@@ -331,4 +334,99 @@ onAuthStateChanged(auth, usuario => {
         camposCadastro.disabled = false;
     }
 });
+
+
+// ========================================
+// RECUPERAÇÃO DE SENHA
+// ========================================
+
+btnRecuperarSenha.addEventListener("click", async () => {
+
+    // Localiza o campo de e-mail do login
+    const campoEmail = document.getElementById("login-email");
+    const email = campoEmail.value.trim();
+
+    // Verifica se o cliente informou o e-mail
+    if (!email) {
+        exibirMensagem(
+            mensagemLogin,
+            "Informe seu e-mail para recuperar a senha.",
+            "erro"
+        );
+
+        campoEmail.focus();
+        return;
+    }
+
+    // Verifica se o e-mail possui um formato válido
+    if (!campoEmail.checkValidity()) {
+        campoEmail.reportValidity();
+        return;
+    }
+
+    // Impede envios duplicados durante a solicitação
+    camposLogin.disabled = true;
+
+    mensagemLogin.classList.remove(
+        "mensagem-sucesso",
+        "mensagem-erro"
+    );
+
+    mensagemLogin.textContent = "Enviando solicitação...";
+
+    try {
+
+        // Define o idioma dos e-mails de autenticação
+        auth.languageCode = "pt-BR";
+
+        // Solicita o envio do e-mail de recuperação
+        await sendPasswordResetEmail(auth, email);
+
+        exibirMensagem(
+            mensagemLogin,
+            "Se o e-mail estiver cadastrado, você receberá um link para redefinir sua senha.",
+            "sucesso"
+        );
+
+    } catch (erro) {
+
+        // Tratamento dos possíveis erros
+        let mensagem = "Não foi possível recuperar a senha. Tente novamente.";
+
+        if (erro.code === "auth/invalid-email") {
+            mensagem = "Informe um e-mail válido.";
+        }
+
+        if (erro.code === "auth/user-not-found") {
+            exibirMensagem(
+                mensagemLogin,
+                "Se o e-mail estiver cadastrado, você receberá um link para redefinir sua senha.",
+                "sucesso"
+            );
+
+            return;
+        }
+
+        if (erro.code === "auth/too-many-requests") {
+            mensagem = "Muitas solicitações. Tente novamente mais tarde.";
+        }
+
+        if (erro.code === "auth/network-request-failed") {
+            mensagem = "Verifique sua conexão com a internet.";
+        }
+
+        exibirMensagem(mensagemLogin, mensagem, "erro");
+
+        console.error("Erro na recuperação:", erro.code);
+
+    } finally {
+
+        // Libera o formulário após a solicitação
+        camposLogin.disabled = Boolean(auth.currentUser);
+    }
+});
+
+// Habilita o botão após carregar sua funcionalidade
+btnRecuperarSenha.disabled = false;
+
 
