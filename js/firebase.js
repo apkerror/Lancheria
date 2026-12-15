@@ -5,6 +5,8 @@
 
 // Importa o SDK do Firebase
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+// Importa o serviço de autenticação
+import { getAuth } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 // Configurações do projeto Brasa Nobre
 const firebaseConfig = {
@@ -18,9 +20,13 @@ const firebaseConfig = {
 
 // Inicializa o Firebase
 const app = initializeApp(firebaseConfig);
-
+// Inicializa o serviço de autenticação de clientes
+const auth = getAuth(app);
 // Disponibiliza o Firebase para outros arquivos
-export { app };
+export { app, auth };
 
 // Confirma a inicialização no console
 console.log("Firebase inicializado com sucesso!", app.name);
+
+// Confirma a inicialização da autenticação
+console.log("Firebase Authentication inicializado!", auth.app.name);
