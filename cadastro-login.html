@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- Configurações da página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minha Conta | Brasa Nobre</title>
+
+    <!-- Ícone da marca -->
+    <link rel="icon" type="image/svg+xml"
+          href="assets/imagens/logo-brasa-nobre.svg">
+
+    <!-- Estilização global e específica -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cadastro-login.css">
+</head>
+
+<body>
+
+    <!-- Atalho de acessibilidade -->
+    <a href="#conteudo-principal" class="pular-conteudo">
+        Pular para o conteúdo
+    </a>
+
+    <!-- Cabeçalho compartilhado -->
+    <header id="cabecalho-site" class="cabecalho"></header>
+
+    <!-- Conteúdo principal -->
+    <main id="conteudo-principal"
+          class="pagina-autenticacao"
+          tabindex="-1">
+
+        <!-- Apresentação da página -->
+        <section class="autenticacao-apresentacao">
+
+            <span>ÁREA DO CLIENTE</span>
+
+            <h1>Bem-vindo à Brasa Nobre</h1>
+
+            <p>
+                Acesse sua conta ou cadastre-se
+                para realizar seus pedidos.
+            </p>
+
+        </section>
+
+        <!-- Container dos formulários -->
+        <div class="autenticacao-layout">
+
+            <!-- Área de login -->
+            <section class="autenticacao-card">
+
+                <h2>Entrar</h2>
+
+                <p>Já possui uma conta?</p>
+
+                <!-- Formulário de login -->
+                <form id="form-login" method="post">
+
+                    <!-- Controles temporariamente desativados -->
+                    <fieldset disabled>
+
+                        <div class="campo-formulario">
+                            <label for="login-email">E-mail</label>
+
+                            <input
+                                type="email"
+                                id="login-email"
+                                name="email"
+                                placeholder="Seu e-mail"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="login-senha">Senha</label>
+
+                            <input
+                                type="password"
+                                id="login-senha"
+                                name="senha"
+                                placeholder="Sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+
+                        <!-- Recuperação de senha -->
+                        <button
+                            type="button"
+                            id="btn-recuperar-senha"
+                            class="btn-recuperar-senha"
+                        >
+                            Esqueci minha senha
+                        </button>
+
+                        <!-- Botão de login -->
+                        <button
+                            type="submit"
+                            class="btn-autenticacao"
+                        >
+                            Entrar
+                        </button>
+
+                    </fieldset>
+
+                    <!-- Mensagens de login -->
+                    <p id="mensagem-login"
+                       class="mensagem-formulario"
+                       role="status"></p>
+
+                </form>
+
+            </section>
+
+            <!-- Área de cadastro -->
+            <section class="autenticacao-card">
+
+                <h2>Criar conta</h2>
+
+                <p>Cadastre-se e aproveite nossos sabores.</p>
+
+                <!-- Formulário de cadastro -->
+                <form id="form-cadastro" method="post">
+
+                    <!-- Controles temporariamente desativados -->
+                    <fieldset disabled>
+
+                        <div class="campo-formulario">
+                            <label for="cadastro-nome">
+                                Nome completo
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cadastro-nome"
+                                name="nome"
+                                placeholder="Seu nome"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="cadastro-email">
+                                E-mail
+                            </label>
+
+                            <input
+                                type="email"
+                                id="cadastro-email"
+                                name="email"
+                                placeholder="Seu e-mail"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="cadastro-senha">
+                                Senha
+                            </label>
+
+                            <input
+                                type="password"
+                                id="cadastro-senha"
+                                name="senha"
+                                placeholder="Crie uma senha"
+                                autocomplete="new-password"
+                                minlength="6"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-formulario">
+                            <label for="confirmar-senha">
+                                Confirmar senha
+                            </label>
+
+                            <input
+                                type="password"
+                                id="confirmar-senha"
+                                name="confirmacao"
+                                placeholder="Repita sua senha"
+                                autocomplete="new-password"
+                                minlength="6"
+                                required
+                            >
+                        </div>
+
+                        <!-- Botão de cadastro -->
+                        <button
+                            type="submit"
+                            class="btn-autenticacao"
+                        >
+                            Criar conta
+                        </button>
+
+                    </fieldset>
+
+                    <!-- Mensagens de cadastro -->
+                    <p id="mensagem-cadastro"
+                       class="mensagem-formulario"
+                       role="status"></p>
+
+                </form>
+
+            </section>
+
+        </div>
+
+        <!-- Informação sobre autenticação -->
+        <p class="autenticacao-seguranca">
+            Sistema de autenticação com Firebase.
+        </p>
+
+    </main>
+
+    <!-- Rodapé compartilhado -->
+    <footer id="rodape-site" class="rodape"></footer>
+
+    <!-- Funcionalidades globais -->
+    <script src="js/script.js"></script>
+
+    <!-- Inicialização do Firebase -->
+    <script type="module" src="js/firebase.js"></script>
+
+</body>
+
+</html>
