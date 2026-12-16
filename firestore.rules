@@ -1,0 +1,128 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+
+    match /databases/{database}/documents {
+
+        // ========================================
+        // FUNÇÕES DE AUTENTICAÇÃO
+        // ========================================
+
+        // Verifica se o usuário está autenticado
+        function autenticado() {
+            return request.auth != null;
+        }
+
+        // Verifica se o usuário é dono do documento
+        function proprietario(uid) {
+            return autenticado()
+                && request.auth.uid == uid;
+        }
+
+        // Verifica se o usuário é administrador
+        function administrador() {
+            return autenticado()
+                && exists(
+                    /databases/$(database)/documents/administradores/$(request.auth.uid)
+                );
+        }
+
+        // ========================================
+        // COLEÇÃO DE ADMINISTRADORES
+        // ========================================
+
+        match /administradores/{uid} {
+
+            // Permite consultar a própria permissão
+            allow get: if proprietario(uid);
+
+            // Bloqueia alterações pelo site
+            allow list, create, update, delete: if false;
+        }
+
+        // ========================================
+        // COLEÇÃO DE CLIENTES
+        // ========================================
+
+        match /clientes/{uid} {
+
+            // Cliente consulta o próprio perfil
+            // Administrador pode consultar perfis
+            allow get: if proprietario(uid)
+                || administrador();
+
+            allow list: if administrador();
+
+            // Permite criar o próprio perfil
+            allow create: if proprietario(uid)
+                && request.resource.data.keys().hasAll([
+                    'nome',
+                    'email',
+                    'criadoEm'
+                ])
+                && request.resource.data.keys().hasOnly([
+                    'nome',
+                    'email',
+                    'criadoEm'
+                ])
+                && request.resource.data.nome is string
+                && request.resource.data.nome.size() > 0
+                && request.resource.data.nome.size() <= 120
+                && request.resource.data.email == request.auth.token.email
+                && request.resource.data.criadoEm == request.time;
+
+            // Permite atualizar somente o nome
+            allow update: if proprietario(uid)
+                && request.resource.data.diff(resource.data)
+                    .affectedKeys().hasOnly(['nome'])
+                && request.resource.data.nome is string
+                && request.resource.data.nome.size() > 0
+                && request.resource.data.nome.size() <= 120;
+
+            // Bloqueia exclusões pelo site
+            allow delete: if false;
+        }
+
+        // ========================================
+        // COLEÇÃO DE PRODUTOS
+        // ========================================
+
+        match /produtos/{produtoId} {
+
+            // Visitantes e clientes consultam
+            // somente produtos disponíveis
+            allow read: if resource.data.disponivel == true
+                || administrador();
+
+            // Somente administradores gerenciam produtos
+            allow create, update, delete: if administrador();
+        }
+
+        // ========================================
+        // COLEÇÃO DE PEDIDOS
+        // ========================================
+
+        match /pedidos/{pedidoId} {
+
+            // Cliente consulta somente seus pedidos
+            // Administrador consulta todos os pedidos
+            allow read: if (
+                autenticado()
+                && resource.data.clienteId == request.auth.uid
+            ) || administrador();
+
+            // Bloqueia alterações até implementar
+            // a validação segura dos pedidos
+            allow create, update, delete: if false;
+        }
+
+        // ========================================
+        // BLOQUEIO DE COLEÇÕES NÃO AUTORIZADAS
+        // ========================================
+
+        match /{document=**} {
+            allow read, write: if false;
+        }
+    }
+}
