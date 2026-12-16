@@ -65,13 +65,44 @@
 
                 </div>
 
-                <div class="checkout-informacao">
+                <!-- Formas de pagamento -->
+                <fieldset class="checkout-informacao checkout-pagamento">
 
-                    <h3>Forma de pagamento</h3>
+                    <legend>Forma de pagamento</legend>
 
-                    <p>Pagamento na retirada</p>
+                    <!-- Pagamento presencial -->
+                    <label class="opcao-pagamento">
 
-                </div>
+                        <input
+                            type="radio"
+                            name="pagamento"
+                            value="na-retirada"
+                            checked
+                        >
+
+                        <span>Pagamento na retirada</span>
+
+                    </label>
+
+                    <!-- Pagamento através do Pix -->
+                    <label class="opcao-pagamento">
+
+                        <input
+                            type="radio"
+                            name="pagamento"
+                            value="pix"
+                            disabled
+                        >
+
+                        <span>Pix — QR Code</span>
+
+                    </label>
+
+                    <p class="pagamento-aviso">
+                        Pagamento via Pix em desenvolvimento.
+                    </p>
+
+                </fieldset>
 
                 <a href="cardapio-carrinho.html">
                     &larr; Voltar ao carrinho

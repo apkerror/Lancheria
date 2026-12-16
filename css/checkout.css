@@ -73,6 +73,63 @@
     margin-bottom: 8px;
 }
 
+/* ========================================
+   FORMAS DE PAGAMENTO
+======================================== */
+
+.checkout-pagamento {
+    border: none;
+    min-width: 0;
+    padding: 0;
+}
+
+.checkout-pagamento legend {
+    color: var(--cor-titulo);
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* Opções de pagamento */
+.opcao-pagamento {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px;
+    margin-bottom: 10px;
+
+    background-color: var(--cor-fundo);
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    color: var(--cor-titulo);
+    cursor: pointer;
+}
+
+/* Cor dos controles de seleção */
+.opcao-pagamento input {
+    accent-color: var(--cor-secundaria);
+    flex-shrink: 0;
+}
+
+/* Destaca a opção selecionada */
+.opcao-pagamento:has(input:checked) {
+    border-color: var(--cor-secundaria);
+}
+
+/* Indica uma opção ainda indisponível */
+.opcao-pagamento:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Informação complementar */
+.pagamento-aviso {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
 /* Produtos do pedido */
 .checkout-item {
     display: flex;
