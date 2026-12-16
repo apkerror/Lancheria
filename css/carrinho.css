@@ -292,3 +292,21 @@
         transition: none;
     }
 }
+
+/* Acesso à finalização do pedido */
+.btn-confirmar-pedido {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+    border-radius: 6px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+}
+
+.btn-confirmar-pedido:hover {
+    background-color: var(--cor-hover);
+}

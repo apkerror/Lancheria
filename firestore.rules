@@ -103,19 +103,131 @@ service cloud.firestore {
         // COLEÇÃO DE PEDIDOS
         // ========================================
 
+        
+        // ========================================
+        // COLEÇÃO DE PEDIDOS
+        // ========================================
+
         match /pedidos/{pedidoId} {
 
-            // Cliente consulta somente seus pedidos
-            // Administrador consulta todos os pedidos
+            // Confere os dados com o produto original
+            function conferirProduto(item) {
+
+                let produto = get(
+                    /databases/$(database)/documents/produtos/$(item.produtoId)
+                ).data;
+
+                return produto.disponivel == true
+                    && item.nome == produto.nome
+                    && item.precoCentavos == produto.precoCentavos;
+            }
+
+            // Valida cada produto do pedido
+            function itemValido(item) {
+
+                return item is map
+                    && item.keys().hasAll([
+                        'produtoId',
+                        'nome',
+                        'quantidade',
+                        'precoCentavos'
+                    ])
+                    && item.keys().hasOnly([
+                        'produtoId',
+                        'nome',
+                        'quantidade',
+                        'precoCentavos'
+                    ])
+                    && item.produtoId is string
+                    && item.produtoId.matches('^[a-z0-9-]+$')
+                    && item.nome is string
+                    && item.quantidade is int
+                    && item.quantidade >= 1
+                    && item.quantidade <= 20
+                    && item.precoCentavos is int
+                    && item.precoCentavos > 0
+                    && item.precoCentavos <= 1000000
+                    && conferirProduto(item);
+            }
+
+            // Valida até cinco itens por pedido
+            function validarItens(itens) {
+
+                return itens is list
+                    && itens.size() >= 1
+                    && itens.size() <= 5
+                    && itemValido(itens[0])
+                    && (itens.size() < 2 || itemValido(itens[1]))
+                    && (itens.size() < 3 || itemValido(itens[2]))
+                    && (itens.size() < 4 || itemValido(itens[3]))
+                    && (itens.size() < 5 || itemValido(itens[4]));
+            }
+
+            // Calcula o subtotal de um item
+            function subtotal(itens, indice) {
+
+                return itens.size() > indice
+                    ? itens[indice].precoCentavos
+                        * itens[indice].quantidade
+                    : 0;
+            }
+
+            // Calcula o valor correto do pedido
+            function calcularTotal(itens) {
+
+                return subtotal(itens, 0)
+                    + subtotal(itens, 1)
+                    + subtotal(itens, 2)
+                    + subtotal(itens, 3)
+                    + subtotal(itens, 4);
+            }
+
+            // Valida as informações da compra
+            function pedidoValido(pedido) {
+
+                return pedido.keys().hasAll([
+                        'clienteId',
+                        'itens',
+                        'totalCentavos',
+                        'status',
+                        'recebimento',
+                        'pagamento',
+                        'criadoEm'
+                    ])
+                    && pedido.keys().hasOnly([
+                        'clienteId',
+                        'itens',
+                        'totalCentavos',
+                        'status',
+                        'recebimento',
+                        'pagamento',
+                        'criadoEm'
+                    ])
+                    && pedido.clienteId == request.auth.uid
+                    && pedido.status == 'pendente'
+                    && pedido.recebimento == 'retirada'
+                    && pedido.pagamento == 'na-retirada'
+                    && pedido.criadoEm == request.time
+                    && pedido.totalCentavos is int
+                    && validarItens(pedido.itens)
+                    && pedido.totalCentavos == calcularTotal(pedido.itens);
+            }
+
+            // Clientes consultam seus próprios pedidos
+            // Administradores consultam todos
             allow read: if (
                 autenticado()
                 && resource.data.clienteId == request.auth.uid
             ) || administrador();
 
-            // Bloqueia alterações até implementar
-            // a validação segura dos pedidos
-            allow create, update, delete: if false;
+            // Permite criar somente pedidos validados
+            allow create: if autenticado()
+                && pedidoValido(request.resource.data);
+
+            // Bloqueia alterações e exclusões
+            allow update, delete: if false;
         }
+
 
         // ========================================
         // BLOQUEIO DE COLEÇÕES NÃO AUTORIZADAS

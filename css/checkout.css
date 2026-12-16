@@ -1,0 +1,147 @@
+
+/* ========================================
+   PÁGINA DE CHECKOUT
+======================================== */
+
+.pagina-checkout {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 5%;
+}
+
+/* Apresentação */
+.checkout-apresentacao {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.checkout-apresentacao span {
+    color: var(--cor-secundaria);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.checkout-apresentacao h1 {
+    color: var(--cor-titulo);
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 12px 0;
+}
+
+.checkout-apresentacao p {
+    color: var(--cor-texto);
+}
+
+/* Organização dos cards */
+.checkout-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 30px;
+}
+
+.checkout-card {
+    background-color: var(--cor-superficie);
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.checkout-card h2 {
+    color: var(--cor-secundaria);
+    margin-bottom: 25px;
+}
+
+.checkout-card p {
+    color: var(--cor-texto);
+    overflow-wrap: anywhere;
+}
+
+.checkout-card a {
+    color: var(--cor-secundaria);
+}
+
+.checkout-informacao {
+    margin: 25px 0;
+}
+
+.checkout-informacao h3 {
+    color: var(--cor-titulo);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+/* Produtos do pedido */
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #444444;
+    color: var(--cor-titulo);
+    overflow-wrap: anywhere;
+}
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--cor-secundaria);
+    font-size: 22px;
+    margin: 25px 0;
+}
+
+/* Botão de confirmação */
+.btn-confirmar-pedido {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-confirmar-pedido:not(:disabled):hover {
+    background-color: var(--cor-hover);
+}
+
+.btn-confirmar-pedido:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mensagens de confirmação */
+#mensagem-checkout {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+#mensagem-checkout.sucesso {
+    color: #4ADE80;
+}
+
+#mensagem-checkout.erro {
+    color: #EF6464;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-checkout {
+        padding: 40px 20px;
+    }
+
+    .checkout-card {
+        padding: 25px 20px;
+    }
+}
