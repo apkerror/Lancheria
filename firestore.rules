@@ -1,4 +1,3 @@
-
 rules_version = '2';
 
 service cloud.firestore {
@@ -99,11 +98,6 @@ service cloud.firestore {
             allow create, update, delete: if administrador();
         }
 
-        // ========================================
-        // COLEÇÃO DE PEDIDOS
-        // ========================================
-
-        
         // ========================================
         // COLEÇÃO DE PEDIDOS
         // ========================================
@@ -224,10 +218,29 @@ service cloud.firestore {
             allow create: if autenticado()
                 && pedidoValido(request.resource.data);
 
-            // Somente administradores podem alterar o status
+            // Somente administradores podem atualizar o status
             allow update: if administrador()
-                && request.resource.data.diff(resource.data)
-                    .affectedKeys().hasOnly(['status'])
+
+                // Impede a inclusão de campos não autorizados
+                && request.resource.data.keys().hasOnly([
+                    'clienteId',
+                    'itens',
+                    'totalCentavos',
+                    'status',
+                    'recebimento',
+                    'pagamento',
+                    'criadoEm'
+                ])
+
+                // Protege os dados originais do pedido
+                && request.resource.data.clienteId == resource.data.clienteId
+                && request.resource.data.itens == resource.data.itens
+                && request.resource.data.totalCentavos == resource.data.totalCentavos
+                && request.resource.data.recebimento == resource.data.recebimento
+                && request.resource.data.pagamento == resource.data.pagamento
+                && request.resource.data.criadoEm == resource.data.criadoEm
+
+                // Permite somente os status válidos
                 && request.resource.data.status in [
                     'pendente',
                     'em_preparo',
@@ -238,7 +251,7 @@ service cloud.firestore {
 
             // Impede a exclusão de pedidos
             allow delete: if false;
-
+        }
 
         // ========================================
         // BLOQUEIO DE COLEÇÕES NÃO AUTORIZADAS

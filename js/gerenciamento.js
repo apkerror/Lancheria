@@ -1,4 +1,3 @@
-
 // ========================================
 // HISTÓRICO E GERENCIAMENTO ADMINISTRATIVO
 // ========================================
@@ -17,7 +16,8 @@ import {
     setDoc,
     updateDoc,
     query,
-    where
+    where,
+    onSnapshot
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // Identifica a página atual
@@ -34,6 +34,9 @@ const formProduto = document.getElementById("form-produto");
 
 let produtoEmEdicao = null;
 let versaoSessao = 0;
+
+// Controla o monitoramento dos pedidos em tempo real
+let monitoramentoPedidos = null;
 
 // Status disponíveis para os pedidos
 const STATUS = {
@@ -217,7 +220,10 @@ function renderizarPedidos(pedidos, administrador) {
             )
         );
 
-        // Controles exclusivos do administrador
+        // ========================================
+        // CONTROLES EXCLUSIVOS DO ADMINISTRADOR
+        // ========================================
+
         if (administrador) {
 
             card.appendChild(
@@ -231,6 +237,7 @@ function renderizarPedidos(pedidos, administrador) {
                 `Status do pedido ${pedido.id}`
             );
 
+            // Cria as opções de status
             Object.entries(STATUS).forEach(([valor, texto]) => {
 
                 const opcao = criarElemento("option", texto);
@@ -241,51 +248,92 @@ function renderizarPedidos(pedidos, administrador) {
 
             seletor.value = pedido.status;
 
-            const botao = criarBotao(
-                "Atualizar status",
-                async () => {
-
-                    const versao = versaoSessao;
-
-                    botao.disabled = true;
-                    seletor.disabled = true;
-
-                    try {
-
-                        await updateDoc(
-                            doc(db, "pedidos", pedido.id),
-                            { status: seletor.value }
-                        );
-
-                        if (versao !== versaoSessao) return;
-
-                        await carregarAdmin(versao);
-
-                        if (versao === versaoSessao) {
-                            exibirMensagem(
-                                "Status atualizado com sucesso.",
-                                "sucesso"
-                            );
-                        }
-
-                    } catch (erro) {
-
-                        if (versao === versaoSessao) {
-                            exibirMensagem(
-                                "Erro ao atualizar o pedido.",
-                                "erro"
-                            );
-                        }
-
-                        console.error(erro);
-
-                    } finally {
-
-                        botao.disabled = false;
-                        seletor.disabled = false;
-                    }
-                }
+            // Mostra o resultado da gravação no próprio pedido
+            const feedback = criarElemento(
+                "p",
+                "As alterações de status são salvas automaticamente."
             );
+
+            feedback.id = `feedback-status-${pedido.id}`;
+            feedback.setAttribute("role", "status");
+            seletor.setAttribute("aria-describedby", feedback.id);
+
+            // Salva automaticamente quando o administrador muda o status
+            seletor.addEventListener("change", async () => {
+
+                const versao = versaoSessao;
+                const novoStatus = seletor.value;
+                const statusAnterior = pedido.status;
+
+                // Impede alterações inválidas ou desnecessárias
+                if (!Object.hasOwn(STATUS, novoStatus) ||
+                    novoStatus === statusAnterior) {
+
+                    seletor.value = statusAnterior;
+                    return;
+                }
+
+                // Evita cancelar um pedido por engano
+                if (novoStatus === "cancelado" &&
+                    !window.confirm("Deseja cancelar este pedido?")) {
+
+                    seletor.value = statusAnterior;
+                    return;
+                }
+
+                seletor.disabled = true;
+                feedback.textContent = "Salvando status...";
+
+                try {
+
+                    // Aguarda a confirmação da gravação no Firestore
+                    await updateDoc(
+                        doc(db, "pedidos", pedido.id),
+                        { status: novoStatus }
+                    );
+
+                    if (versao !== versaoSessao) return;
+
+                    // Atualiza a exibição somente após salvar
+                    pedido.status = novoStatus;
+                    status.textContent = STATUS[novoStatus];
+
+                    status.classList.toggle(
+                        "concluido",
+                        novoStatus === "concluido"
+                    );
+
+                    status.classList.toggle(
+                        "cancelado",
+                        novoStatus === "cancelado"
+                    );
+
+                    // Recalcula a quantidade de pedidos pendentes
+                    document.getElementById("indicador-pendentes").textContent =
+                        pedidos.filter(item => item.status === "pendente").length;
+
+                    feedback.textContent =
+                        "Status salvo: " + STATUS[novoStatus] + ".";
+
+                } catch (erro) {
+
+                    if (versao !== versaoSessao) return;
+
+                    // Mantém o status anterior se a gravação falhar
+                    seletor.value = statusAnterior;
+
+                    feedback.textContent =
+                        erro.code === "permission-denied"
+                            ? "Sem permissão para salvar. Verifique a conta e as regras do Firestore."
+                            : "Não foi possível salvar o status. Tente novamente.";
+
+                    console.error("Erro ao atualizar pedido:", erro);
+
+                } finally {
+
+                    seletor.disabled = false;
+                }
+            });
 
             const acoes = criarElemento(
                 "div",
@@ -293,7 +341,7 @@ function renderizarPedidos(pedidos, administrador) {
                 "acoes-gerenciamento"
             );
 
-            acoes.append(seletor, botao);
+            acoes.append(seletor, feedback);
             card.appendChild(acoes);
         }
 
@@ -414,6 +462,7 @@ function renderizarProdutosAdmin(produtos) {
                     await carregarAdmin(versao);
 
                     if (versao === versaoSessao) {
+
                         exibirMensagem(
                             "Disponibilidade atualizada.",
                             "sucesso"
@@ -423,6 +472,7 @@ function renderizarProdutosAdmin(produtos) {
                 } catch (erro) {
 
                     if (versao === versaoSessao) {
+
                         exibirMensagem(
                             "Erro ao alterar o produto.",
                             "erro"
@@ -540,6 +590,7 @@ if (formProduto) {
             await carregarAdmin(versao);
 
             if (versao === versaoSessao) {
+
                 exibirMensagem(
                     "Produto salvo com sucesso.",
                     "sucesso"
@@ -549,6 +600,7 @@ if (formProduto) {
         } catch (erro) {
 
             if (versao === versaoSessao) {
+
                 exibirMensagem(
                     "Não foi possível salvar o produto.",
                     "erro"
@@ -614,6 +666,13 @@ onAuthStateChanged(auth, async usuario => {
 
     const versao = ++versaoSessao;
 
+    // Encerra o monitoramento da sessão anterior
+    if (monitoramentoPedidos) {
+
+        monitoramentoPedidos();
+        monitoramentoPedidos = null;
+    }
+
     listaPedidos.replaceChildren();
 
     linkLogin.hidden = Boolean(usuario);
@@ -644,6 +703,7 @@ onAuthStateChanged(auth, async usuario => {
 
         if (versao !== versaoSessao) return;
 
+        // Carrega o painel administrativo
         if (modoAdmin) {
 
             if (!administrador) {
@@ -666,11 +726,64 @@ onAuthStateChanged(auth, async usuario => {
 
             linkAdmin.hidden = !administrador;
 
-            const pedidos = await consultarPedidos(usuario, false);
+            // Consulta somente os pedidos do cliente autenticado
+            const consulta = query(
 
-            if (versao !== versaoSessao) return;
+                collection(db, "pedidos"),
 
-            renderizarPedidos(pedidos, false);
+                where("clienteId", "==", usuario.uid)
+            );
+
+            // ========================================
+            // MONITORAMENTO DOS PEDIDOS EM TEMPO REAL
+            // ========================================
+
+            monitoramentoPedidos = onSnapshot(
+
+                consulta,
+
+                resultado => {
+
+                    // Impede atualizações de sessões anteriores
+                    if (versao !== versaoSessao) return;
+
+                    const pedidos = resultado.docs.map(documento => ({
+                        ...documento.data(),
+                        id: documento.id
+                    }));
+
+                    // Organiza os pedidos por data
+                    pedidos.sort((a, b) =>
+
+                        (b.criadoEm?.toMillis() || 0) -
+                        (a.criadoEm?.toMillis() || 0)
+                    );
+
+                    // Atualiza automaticamente o histórico
+                    renderizarPedidos(pedidos, false);
+
+                    exibirMensagem("");
+                },
+
+                erro => {
+
+                    if (versao !== versaoSessao) return;
+
+                    listaPedidos.replaceChildren();
+
+                    exibirMensagem(
+                        "Não foi possível atualizar os pedidos.",
+                        "erro"
+                    );
+
+                    console.error(
+                        "Erro no monitoramento:",
+                        erro
+                    );
+                }
+            );
+
+            return;
         }
 
         exibirMensagem("");
