@@ -6,12 +6,94 @@
 // Armazena os produtos selecionados pelo cliente
 let carrinho = [];
 
+// Chave de armazenamento local
+const CHAVE_CARRINHO = "brasa-nobre-carrinho";
+
 // Elementos do carrinho no HTML
 const itensCarrinho = document.getElementById("itens-carrinho");
 const quantidadeCarrinho = document.getElementById("quantidade-carrinho");
 const subtotalCarrinho = document.getElementById("subtotal-carrinho");
 const totalCarrinho = document.getElementById("total-carrinho");
 const btnLimpar = document.getElementById("btn-limpar");
+
+// ========================================
+// ARMAZENAMENTO LOCAL
+// ========================================
+
+// Salva os identificadores e quantidades
+function salvarCarrinho() {
+
+    try {
+
+        const itens = carrinho.map(item => ({
+            id: item.id,
+            quantidade: item.quantidade
+        }));
+
+        localStorage.setItem(
+            CHAVE_CARRINHO,
+            JSON.stringify(itens)
+        );
+
+    } catch (erro) {
+
+        console.error("Erro ao salvar carrinho:", erro);
+    }
+}
+
+// Recupera o carrinho utilizando os produtos do Firebase
+function restaurarCarrinho() {
+
+    carrinho = [];
+
+    try {
+
+        const dados = JSON.parse(
+            localStorage.getItem(CHAVE_CARRINHO) || "[]"
+        );
+
+        if (Array.isArray(dados)) {
+
+            dados.forEach(item => {
+
+                // Valida os dados armazenados
+                if (!item
+                    || typeof item.id !== "string"
+                    || !Number.isSafeInteger(item.quantidade)
+                    || item.quantidade <= 0) {
+                    return;
+                }
+
+                // Busca o produto atualizado no cardápio
+                const produto = produtos.find(
+                    produto => produto.id === item.id
+                );
+
+                // Recupera somente produtos disponíveis
+                if (produto) {
+
+                    carrinho.push({
+                        ...produto,
+                        quantidade: item.quantidade
+                    });
+                }
+            });
+        }
+
+    } catch (erro) {
+
+        console.error("Erro ao recuperar carrinho:", erro);
+    }
+
+    renderizarCarrinho();
+}
+
+// Salva e atualiza a exibição do carrinho
+function atualizarCarrinho() {
+
+    salvarCarrinho();
+    renderizarCarrinho();
+}
 
 // ========================================
 // ADICIONAR PRODUTOS
@@ -31,19 +113,17 @@ function adicionarAoCarrinho(id) {
 
     if (produtoExistente) {
 
-        // Aumenta a quantidade do produto existente
         produtoExistente.quantidade++;
 
     } else {
 
-        // Adiciona um novo produto ao carrinho
         carrinho.push({
             ...produto,
             quantidade: 1
         });
     }
 
-    renderizarCarrinho();
+    atualizarCarrinho();
 }
 
 // ========================================
@@ -55,7 +135,7 @@ function removerDoCarrinho(id) {
     // Remove o produto e todas as suas unidades
     carrinho = carrinho.filter(item => item.id !== id);
 
-    renderizarCarrinho();
+    atualizarCarrinho();
 }
 
 // ========================================
@@ -64,22 +144,23 @@ function removerDoCarrinho(id) {
 
 function alterarQuantidade(id, valor) {
 
-    // Localiza o produto dentro do carrinho
-    const item = carrinho.find(produto => produto.id === id);
+    const item = carrinho.find(
+        produto => produto.id === id
+    );
 
     if (!item) return;
 
     // Aumenta ou diminui a quantidade
     item.quantidade += valor;
 
-    // Remove o produto caso a quantidade chegue a zero
+    // Remove o produto quando a quantidade chega a zero
     if (item.quantidade <= 0) {
+
         removerDoCarrinho(id);
         return;
     }
 
-    // Atualiza o carrinho e seus valores
-    renderizarCarrinho();
+    atualizarCarrinho();
 }
 
 // ========================================
@@ -88,7 +169,6 @@ function alterarQuantidade(id, valor) {
 
 function limparCarrinho() {
 
-    // Impede a limpeza de um carrinho vazio
     if (carrinho.length === 0) return;
 
     // Solicita confirmação do cliente
@@ -98,11 +178,9 @@ function limparCarrinho() {
 
     if (!confirmar) return;
 
-    // Remove todos os produtos selecionados
     carrinho = [];
 
-    // Atualiza a exibição e os valores
-    renderizarCarrinho();
+    atualizarCarrinho();
 }
 
 // ========================================
@@ -114,8 +192,9 @@ function renderizarCarrinho() {
     // Limpa o conteúdo anterior
     itensCarrinho.innerHTML = "";
 
-    // Exibe uma mensagem caso o carrinho esteja vazio
+    // Exibe uma mensagem quando o carrinho está vazio
     if (carrinho.length === 0) {
+
         itensCarrinho.innerHTML = `
             <p class="carrinho-vazio">
                 Seu carrinho está vazio.
@@ -126,7 +205,6 @@ function renderizarCarrinho() {
     // Percorre os produtos selecionados
     carrinho.forEach(item => {
 
-        // Cria a estrutura do item
         const elemento = document.createElement("article");
 
         elemento.classList.add("carrinho-item");
@@ -135,9 +213,9 @@ function renderizarCarrinho() {
             <img class="carrinho-imagem" alt="">
 
             <div class="carrinho-item-info">
+
                 <h3></h3>
-                
-                <!-- Controles de quantidade do produto -->
+
                 <div class="controle-quantidade">
 
                     <button
@@ -145,7 +223,7 @@ function renderizarCarrinho() {
                         class="btn-quantidade btn-diminuir"
                         aria-label="Diminuir quantidade"
                     >
-                        −
+                        &minus;
                     </button>
 
                     <span class="carrinho-item-quantidade"></span>
@@ -161,6 +239,7 @@ function renderizarCarrinho() {
                 </div>
 
                 <span class="carrinho-item-preco"></span>
+
             </div>
 
             <button
@@ -184,11 +263,14 @@ function renderizarCarrinho() {
         elemento.querySelector(".carrinho-item-preco").textContent =
             formatarPreco(item.preco * item.quantidade);
 
-        // Localiza os botões de controle de quantidade
-        const botaoDiminuir = elemento.querySelector(".btn-diminuir");
-        const botaoAumentar = elemento.querySelector(".btn-aumentar");
+        // Localiza os controles de quantidade
+        const botaoDiminuir =
+            elemento.querySelector(".btn-diminuir");
 
-        // Identificação dos controles para acessibilidade
+        const botaoAumentar =
+            elemento.querySelector(".btn-aumentar");
+
+        // Configura a acessibilidade dos controles
         botaoDiminuir.setAttribute(
             "aria-label",
             `Diminuir quantidade de ${item.nome}`
@@ -199,18 +281,21 @@ function renderizarCarrinho() {
             `Aumentar quantidade de ${item.nome}`
         );
 
-        // Diminui uma unidade do produto
+        // Diminui uma unidade
         botaoDiminuir.addEventListener("click", () => {
+
             alterarQuantidade(item.id, -1);
         });
 
-        // Aumenta uma unidade do produto
+        // Aumenta uma unidade
         botaoAumentar.addEventListener("click", () => {
+
             alterarQuantidade(item.id, 1);
         });
-        
-            // Configura o botão de remoção
-        const botaoRemover = elemento.querySelector(".btn-remover");
+
+        // Configura o botão de remoção
+        const botaoRemover =
+            elemento.querySelector(".btn-remover");
 
         botaoRemover.setAttribute(
             "aria-label",
@@ -218,10 +303,11 @@ function renderizarCarrinho() {
         );
 
         botaoRemover.addEventListener("click", () => {
+
             removerDoCarrinho(item.id);
         });
 
-        // Adiciona o item na área do carrinho
+        // Adiciona o item à área do carrinho
         itensCarrinho.appendChild(elemento);
     });
 
@@ -241,20 +327,21 @@ function atualizarResumo() {
 
     // Calcula o valor total em centavos
     const subtotal = carrinho.reduce(
-        (total, item) => total + item.preco * item.quantidade, 0
+        (total, item) => total + item.preco * item.quantidade,
+        0
     );
 
     // Atualiza as informações exibidas
     quantidadeCarrinho.textContent = quantidade;
     subtotalCarrinho.textContent = formatarPreco(subtotal);
     totalCarrinho.textContent = formatarPreco(subtotal);
-    
-    // Desativa a limpeza quando não existem produtos
+
+    // Desativa a limpeza quando o carrinho está vazio
     btnLimpar.disabled = carrinho.length === 0;
 }
 
 // ========================================
-// EVENTOS DOS BOTÕES DE COMPRA
+// EVENTOS DOS BOTÕES
 // ========================================
 
 // Identifica os cliques nos botões do cardápio
@@ -264,8 +351,8 @@ listaProdutos.addEventListener("click", evento => {
 
     if (!botao) return;
 
-    // Converte o ID do produto para número
-    const id = Number(botao.dataset.id);
+    // Obtém o identificador do produto
+    const id = botao.dataset.id;
 
     adicionarAoCarrinho(id);
 });
@@ -273,5 +360,5 @@ listaProdutos.addEventListener("click", evento => {
 // Evento do botão de limpar carrinho
 btnLimpar.addEventListener("click", limparCarrinho);
 
-// Inicializa a exibição do carrinho
+// Inicializa a exibição sem sobrescrever o armazenamento
 renderizarCarrinho();

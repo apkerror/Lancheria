@@ -3,34 +3,8 @@
 // CADASTRO INICIAL DOS PRODUTOS
 // ========================================
 
-// Produtos provisórios para desenvolvimento.
-// Posteriormente, os dados virão do Firebase.
-const produtos = [
-    {
-        id: 1,
-        nome: "Nobre Clássico",
-        descricao: "Carne artesanal, cheddar, alface e molho especial.",
-        preco: 2490,
-        categoria: "Lanches",
-        imagem: "assets/imagens/nobre-classico.jpg"
-    },
-    {
-        id: 2,
-        nome: "Brasa Bacon",
-        descricao: "Carne artesanal, cheddar e bacon crocante.",
-        preco: 2990,
-        categoria: "Lanches",
-        imagem: "assets/imagens/brasa-bacon.jpg"
-    },
-    {
-        id: 3,
-        nome: "Duplo Nobre",
-        descricao: "Dois hambúrgueres, cheddar duplo e molho da casa.",
-        preco: 3490,
-        categoria: "Lanches",
-        imagem: "assets/imagens/duplo-nobre.jpg"
-    }
-];
+// Produtos carregados diretamente do Firestore
+const produtos = [];
 
 // ========================================
 // FORMATAÇÃO MONETÁRIA
@@ -122,5 +96,59 @@ function renderizarProdutos() {
     });
 }
 
-// Exibe os produtos ao carregar a página
-renderizarProdutos();
+// ========================================
+// CARREGAMENTO DOS PRODUTOS DO FIREBASE
+// ========================================
+
+async function carregarProdutos() {
+
+    listaProdutos.textContent = "Carregando cardápio...";
+
+    try {
+
+        // Importa o serviço de consulta
+        const { listarProdutosDisponiveis } =
+            await import("./produtos-firebase.js");
+
+        // Consulta os produtos no Firestore
+        const resultado = await listarProdutosDisponiveis();
+
+        // Limpa a lista atual
+        produtos.length = 0;
+
+        // Adapta os produtos ao formato do cardápio
+        produtos.push(...resultado.map(produto => ({
+            id: produto.id,
+            nome: produto.nome,
+            descricao: produto.descricao,
+            preco: produto.precoCentavos,
+            categoria: produto.categoria,
+            imagem: produto.imagem
+        })));
+
+        // Exibe os produtos disponíveis
+        if (produtos.length === 0) {
+
+            listaProdutos.textContent =
+                "Nenhum produto disponível no momento.";
+
+        } else {
+
+            renderizarProdutos();
+        }
+
+        // Recupera os itens armazenados no navegador
+        restaurarCarrinho();
+
+    } catch (erro) {
+
+        listaProdutos.textContent =
+            "Não foi possível carregar o cardápio.";
+
+        console.error("Erro ao carregar produtos:", erro);
+    }
+}
+
+// Inicializa o cardápio
+carregarProdutos();
+
