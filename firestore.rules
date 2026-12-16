@@ -224,9 +224,20 @@ service cloud.firestore {
             allow create: if autenticado()
                 && pedidoValido(request.resource.data);
 
-            // Bloqueia alterações e exclusões
-            allow update, delete: if false;
-        }
+            // Somente administradores podem alterar o status
+            allow update: if administrador()
+                && request.resource.data.diff(resource.data)
+                    .affectedKeys().hasOnly(['status'])
+                && request.resource.data.status in [
+                    'pendente',
+                    'em_preparo',
+                    'pronto',
+                    'concluido',
+                    'cancelado'
+                ];
+
+            // Impede a exclusão de pedidos
+            allow delete: if false;
 
 
         // ========================================

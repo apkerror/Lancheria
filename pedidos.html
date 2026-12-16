@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meus Pedidos | Brasa Nobre</title>
+
+    <link rel="icon" href="assets/imagens/logo-brasa-nobre.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gerenciamento.css">
+</head>
+
+<body>
+
+    <a href="#conteudo-principal" class="pular-conteudo">
+        Pular para o conteúdo
+    </a>
+
+    <header id="cabecalho-site" class="cabecalho"></header>
+
+    <main id="conteudo-principal"
+          class="pagina-gerenciamento"
+          data-pagina="pedidos"
+          tabindex="-1">
+
+        <!-- Apresentação -->
+        <section class="gerenciamento-apresentacao">
+
+            <span>ÁREA DO CLIENTE</span>
+            <h1>Meus pedidos</h1>
+            <p>Acompanhe suas compras na Brasa Nobre.</p>
+
+        </section>
+
+        <!-- Mensagens de autenticação -->
+        <p id="mensagem-gerenciamento" role="status">
+            Verificando autenticação...
+        </p>
+
+        <a id="link-login"
+           href="cadastro-login.html"
+           class="btn-gerenciamento"
+           hidden>
+            Entrar na minha conta
+        </a>
+
+        <!-- Acesso exclusivo para administradores -->
+        <a id="link-admin"
+           href="admin.html"
+           class="btn-gerenciamento"
+           hidden>
+            Painel administrativo
+        </a>
+
+        <!-- Histórico de compras -->
+        <section id="lista-pedidos" class="lista-gerenciamento"
+                 aria-label="Histórico de pedidos">
+        </section>
+
+    </main>
+
+    <footer id="rodape-site" class="rodape"></footer>
+
+    <script src="js/script.js"></script>
+    <script type="module" src="js/sessao.js"></script>
+    <script type="module" src="js/gerenciamento.js"></script>
+
+</body>
+
+</html>

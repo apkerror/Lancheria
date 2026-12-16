@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administração | Brasa Nobre</title>
+
+    <link rel="icon" href="assets/imagens/logo-brasa-nobre.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gerenciamento.css">
+</head>
+
+<body>
+
+    <a href="#conteudo-principal" class="pular-conteudo">
+        Pular para o conteúdo
+    </a>
+
+    <header id="cabecalho-site" class="cabecalho"></header>
+
+    <main id="conteudo-principal"
+          class="pagina-gerenciamento"
+          data-pagina="admin"
+          tabindex="-1">
+
+        <section class="gerenciamento-apresentacao">
+
+            <span>ÁREA RESTRITA</span>
+            <h1>Painel administrativo</h1>
+            <p>Gerencie os produtos e pedidos da lancheria.</p>
+
+        </section>
+
+        <p id="mensagem-gerenciamento" role="status">
+            Verificando permissões...
+        </p>
+
+        <a id="link-login"
+           href="cadastro-login.html"
+           class="btn-gerenciamento"
+           hidden>
+            Entrar na minha conta
+        </a>
+
+        <!-- Conteúdo exclusivo do administrador -->
+        <div id="painel-admin" hidden>
+
+            <!-- Indicadores -->
+            <section class="indicadores-admin">
+
+                <article class="gerenciamento-card">
+                    <p>Produtos</p>
+                    <strong id="indicador-produtos">0</strong>
+                </article>
+
+                <article class="gerenciamento-card">
+                    <p>Pedidos</p>
+                    <strong id="indicador-pedidos">0</strong>
+                </article>
+
+                <article class="gerenciamento-card">
+                    <p>Pendentes</p>
+                    <strong id="indicador-pendentes">0</strong>
+                </article>
+
+            </section>
+
+            <!-- Gerenciamento dos pedidos -->
+            <section class="gerenciamento-secao">
+
+                <h2>Gerenciar pedidos</h2>
+
+                <div id="lista-pedidos"
+                     class="lista-gerenciamento"></div>
+
+            </section>
+
+            <!-- Cadastro e edição de produtos -->
+            <section class="gerenciamento-secao">
+
+                <h2 id="titulo-form-produto">Cadastrar produto</h2>
+
+                <form id="form-produto" class="gerenciamento-card">
+
+                    <label for="produto-nome">Nome</label>
+                    <input id="produto-nome" maxlength="120" required>
+
+                    <label for="produto-descricao">Descrição</label>
+                    <textarea id="produto-descricao"
+                              maxlength="1000" required></textarea>
+
+                    <label for="produto-preco">Preço em reais</label>
+                    <input id="produto-preco"
+                           type="number"
+                           min="0.01"
+                           max="10000"
+                           step="0.01"
+                           required>
+
+                    <label for="produto-categoria">Categoria</label>
+                    <input id="produto-categoria"
+                           maxlength="80" required>
+
+                    <label for="produto-imagem">Caminho da imagem</label>
+                    <input id="produto-imagem"
+                           placeholder="assets/imagens/produto.jpg"
+                           required>
+
+                    <label class="campo-checkbox">
+
+                        <input type="checkbox"
+                               id="produto-disponivel" checked>
+
+                        Produto disponível
+
+                    </label>
+
+                    <button type="submit" class="btn-gerenciamento">
+                        Salvar produto
+                    </button>
+
+                    <button type="button"
+                            id="btn-cancelar-edicao"
+                            class="btn-gerenciamento secundario"
+                            hidden>
+                        Cancelar edição
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Produtos cadastrados -->
+            <section class="gerenciamento-secao">
+
+                <h2>Produtos cadastrados</h2>
+
+                <div id="lista-admin-produtos"
+                     class="lista-gerenciamento"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer id="rodape-site" class="rodape"></footer>
+
+    <script src="js/script.js"></script>
+    <script type="module" src="js/sessao.js"></script>
+    <script type="module" src="js/gerenciamento.js"></script>
+
+</body>
+
+</html>
