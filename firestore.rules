@@ -242,7 +242,7 @@ service cloud.firestore {
             allow create: if autenticado()
                 && pedidoValido(request.resource.data);
 
-           // Somente administradores podem atualizar pedidos
+            // Somente administradores podem atualizar pedidos
             allow update: if administrador()
 
                 && request.resource.data.keys().hasOnly([
@@ -253,7 +253,9 @@ service cloud.firestore {
                     'recebimento',
                     'pagamento',
                     'statusPagamento',
-                    'criadoEm'
+                    'criadoEm',
+                    'ocultoCliente',
+                    'ocultoAdmin'
                 ])
 
                 // Protege os dados originais do pedido
@@ -267,6 +269,10 @@ service cloud.firestore {
                 // Preserva a configuração de visibilidade do cliente
                 && request.resource.data.get('ocultoCliente', false)
                     == resource.data.get('ocultoCliente', false)
+
+                // Preserva a configuração de visibilidade administrativa
+                && request.resource.data.get('ocultoAdmin', false)
+                    == resource.data.get('ocultoAdmin', false)
 
                 // Valida a situação do pedido
                 && request.resource.data.status in [
@@ -321,6 +327,13 @@ service cloud.firestore {
                 && request.resource.data.ocultoCliente == true
                 && request.resource.data.diff(resource.data)
                     .affectedKeys().hasOnly(['ocultoCliente']);            
+
+            // Permite ao administrador ocultar pedidos finalizados
+            allow update: if administrador()
+                && resource.data.status in ['concluido', 'cancelado']
+                && request.resource.data.ocultoAdmin == true
+                && request.resource.data.diff(resource.data)
+                    .affectedKeys().hasOnly(['ocultoAdmin']);
 
             // Impede a exclusão de pedidos
             allow delete: if false;
