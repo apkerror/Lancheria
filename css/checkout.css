@@ -1,0 +1,270 @@
+
+/* ========================================
+   PÁGINA DE CHECKOUT
+======================================== */
+
+.pagina-checkout {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 5%;
+}
+
+/* Apresentação */
+.checkout-apresentacao {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.checkout-apresentacao span {
+    color: var(--cor-secundaria);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.checkout-apresentacao h1 {
+    color: var(--cor-titulo);
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 12px 0;
+}
+
+.checkout-apresentacao p {
+    color: var(--cor-texto);
+}
+
+/* Organização dos cards */
+.checkout-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 30px;
+}
+
+.checkout-card {
+    background-color: var(--cor-superficie);
+    border: 1px solid #333333;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.checkout-card h2 {
+    color: var(--cor-secundaria);
+    margin-bottom: 25px;
+}
+
+.checkout-card p {
+    color: var(--cor-texto);
+    overflow-wrap: anywhere;
+}
+
+.checkout-card a {
+    color: var(--cor-secundaria);
+}
+
+.checkout-informacao {
+    margin: 25px 0;
+}
+
+.checkout-informacao h3 {
+    color: var(--cor-titulo);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+/* ========================================
+   FORMAS DE PAGAMENTO
+======================================== */
+
+.checkout-pagamento {
+    border: none;
+    min-width: 0;
+    padding: 0;
+}
+
+.checkout-pagamento legend {
+    color: var(--cor-titulo);
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* Opções de pagamento */
+.opcao-pagamento {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px;
+    margin-bottom: 10px;
+
+    background-color: var(--cor-fundo);
+    border: 1px solid #444444;
+    border-radius: 8px;
+
+    color: var(--cor-titulo);
+    cursor: pointer;
+}
+
+/* Cor dos controles de seleção */
+.opcao-pagamento input {
+    accent-color: var(--cor-secundaria);
+    flex-shrink: 0;
+}
+
+/* Destaca a opção selecionada */
+.opcao-pagamento:has(input:checked) {
+    border-color: var(--cor-secundaria);
+}
+
+/* Indica uma opção ainda indisponível */
+.opcao-pagamento:has(input:disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Informação complementar */
+.pagamento-aviso {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* Produtos do pedido */
+.checkout-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #444444;
+    color: var(--cor-titulo);
+    overflow-wrap: anywhere;
+}
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--cor-secundaria);
+    font-size: 22px;
+    margin: 25px 0;
+}
+
+/* Botão de confirmação */
+.btn-confirmar-pedido {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-confirmar-pedido:not(:disabled):hover {
+    background-color: var(--cor-hover);
+}
+
+.btn-confirmar-pedido:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mensagens de confirmação */
+#mensagem-checkout {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+#mensagem-checkout.sucesso {
+    color: #4ADE80;
+}
+
+#mensagem-checkout.erro {
+    color: #EF6464;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-checkout {
+        padding: 40px 20px;
+    }
+
+    .checkout-card {
+        padding: 25px 20px;
+    }
+}
+
+/* ========================================
+   PAGAMENTO VIA PIX
+======================================== */
+
+.pix-area {
+    background-color: var(--cor-fundo);
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.pix-area[hidden] {
+    display: none;
+}
+
+.pix-area h3 {
+    color: var(--cor-secundaria);
+    margin-bottom: 10px;
+}
+
+.pix-area p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Fundo branco para facilitar a leitura */
+.pix-qrcode {
+    background-color: #FFFFFF;
+    width: fit-content;
+    max-width: 100%;
+    padding: 16px;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+
+.pix-qrcode:empty {
+    display: none;
+}
+
+.pix-qrcode img,
+.pix-qrcode canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Código Pix Copia e Cola */
+#pix-copia-cola {
+    width: 100%;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    border: 1px solid #444444;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 12px 0;
+    font-size: 12px;
+    resize: none;
+    overflow-wrap: anywhere;
+}
+
+#mensagem-pix {
+    color: var(--cor-secundaria);
+    margin-top: 12px;
+}

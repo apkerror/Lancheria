@@ -189,13 +189,12 @@
 
                     <p>Brasa Nobre — Hamburgueria Artesanal</p>
 
+                    <!-- Endereço do estabelecimento -->
                     <address>
-                        Endereço a definir
+                        R. Moinhos de Vento, 280<br>
+                        Bairro Moinhos de Vento<br>
+                        Porto Alegre - RS, Brasil
                     </address>
-
-                    <p class="localizacao-aviso">
-                        Em breve, mais informações.
-                    </p>
 
                 </article>
 
@@ -213,17 +212,17 @@
 
                         <li>
                             <span>Terça a quinta</span>
-                            <strong>18h às 23h</strong>
+                            <strong>12h às 23h</strong>
                         </li>
 
                         <li>
                             <span>Sexta e sábado</span>
-                            <strong>18h às 00h</strong>
+                            <strong>13h às 00h</strong>
                         </li>
 
                         <li>
                             <span>Domingo</span>
-                            <strong>18h às 22h</strong>
+                            <strong>15h às 20h</strong>
                         </li>
 
                     </ul>
@@ -261,9 +260,15 @@
 
                     <p>Atendimento rápido e direto.</p>
 
-                    <button class="btn-contato" disabled>
+                    <!-- Direciona para o WhatsApp da lancheria -->
+                    <a
+                        href="https://wa.me/5551997586215?text=Ol%C3%A1%21%20Gostaria%20de%20fazer%20um%20pedido%20na%20Brasa%20Nobre."
+                        class="btn-contato"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Conversar
-                    </button>
+                    </a>
 
                 </article>
 
@@ -287,9 +292,15 @@
 
                     <p>Acompanhe nossas novidades e promoções.</p>
 
-                    <button class="btn-contato" disabled>
+                    <!-- Direciona para o Instagram da lancheria -->
+                    <a
+                        href="https://www.instagram.com/brasa___nobre/"
+                        class="btn-contato"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
                         Visitar perfil
-                    </button>
+                    </a>
 
                 </article>
 
@@ -311,6 +322,11 @@
     <!-- Arquivo de funcionalidades JavaScript -->
     <script src="js/script.js"></script>
 
+    <!-- Inicialização do Firebase -->
+    <script type="module" src="js/firebase.js"></script>
+
+    <!-- Gerenciamento da sessão do cliente -->
+    <script type="module" src="js/sessao.js"></script>
 </body>
 
 </html>

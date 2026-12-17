@@ -1,0 +1,337 @@
+rules_version = '2';
+
+service cloud.firestore {
+
+    match /databases/{database}/documents {
+
+        // ========================================
+        // FUNÇÕES DE AUTENTICAÇÃO
+        // ========================================
+
+        // Verifica se o usuário está autenticado
+        function autenticado() {
+            return request.auth != null;
+        }
+
+        // Verifica se o usuário é dono do documento
+        function proprietario(uid) {
+            return autenticado()
+                && request.auth.uid == uid;
+        }
+
+        // Verifica se o usuário é administrador
+        function administrador() {
+            return autenticado()
+                && exists(
+                    /databases/$(database)/documents/administradores/$(request.auth.uid)
+                );
+        }
+
+        // ========================================
+        // COLEÇÃO DE ADMINISTRADORES
+        // ========================================
+
+        match /administradores/{uid} {
+
+            // Permite consultar a própria permissão
+            allow get: if proprietario(uid);
+
+            // Bloqueia alterações pelo site
+            allow list, create, update, delete: if false;
+        }
+
+        // ========================================
+        // COLEÇÃO DE CLIENTES
+        // ========================================
+
+        match /clientes/{uid} {
+
+            // Cliente consulta o próprio perfil
+            // Administrador pode consultar perfis
+            allow get: if proprietario(uid)
+                || administrador();
+
+            allow list: if administrador();
+
+            // Permite criar o próprio perfil
+            allow create: if proprietario(uid)
+                && request.resource.data.keys().hasAll([
+                    'nome',
+                    'email',
+                    'criadoEm'
+                ])
+                && request.resource.data.keys().hasOnly([
+                    'nome',
+                    'email',
+                    'statusPagamento',
+                    'criadoEm',
+                    'ocultoCliente'
+                ])
+                && request.resource.data.nome is string
+                && request.resource.data.nome.size() > 0
+                && request.resource.data.nome.size() <= 120
+                && request.resource.data.email == request.auth.token.email
+                && request.resource.data.criadoEm == request.time;
+
+            // Permite atualizar somente o nome
+            allow update: if proprietario(uid)
+                && request.resource.data.diff(resource.data)
+                    .affectedKeys().hasOnly(['nome'])
+                && request.resource.data.nome is string
+                && request.resource.data.nome.size() > 0
+                && request.resource.data.nome.size() <= 120;
+
+            // Bloqueia exclusões pelo site
+            allow delete: if false;
+        }
+
+        // ========================================
+        // COLEÇÃO DE PRODUTOS
+        // ========================================
+
+        match /produtos/{produtoId} {
+
+            // Visitantes e clientes consultam
+            // somente produtos disponíveis
+            allow read: if resource.data.disponivel == true
+                || administrador();
+
+            // Somente administradores gerenciam produtos
+            allow create, update, delete: if administrador();
+        }
+
+        // ========================================
+        // COLEÇÃO DE PEDIDOS
+        // ========================================
+
+        match /pedidos/{pedidoId} {
+
+            // Confere os dados com o produto original
+            function conferirProduto(item) {
+
+                let produto = get(
+                    /databases/$(database)/documents/produtos/$(item.produtoId)
+                ).data;
+
+                return produto.disponivel == true
+                    && item.nome == produto.nome
+                    && item.precoCentavos == produto.precoCentavos;
+            }
+
+            // Valida cada produto do pedido
+            function itemValido(item) {
+
+                return item is map
+                    && item.keys().hasAll([
+                        'produtoId',
+                        'nome',
+                        'quantidade',
+                        'precoCentavos'
+                    ])
+                    && item.keys().hasOnly([
+                        'produtoId',
+                        'nome',
+                        'quantidade',
+                        'precoCentavos'
+                    ])
+                    && item.produtoId is string
+                    && item.produtoId.matches('^[a-z0-9-]+$')
+                    && item.nome is string
+                    && item.quantidade is int
+                    && item.quantidade >= 1
+                    && item.quantidade <= 20
+                    && item.precoCentavos is int
+                    && item.precoCentavos > 0
+                    && item.precoCentavos <= 1000000
+                    && conferirProduto(item);
+            }
+
+            // Valida até cinco itens por pedido
+            function validarItens(itens) {
+
+                return itens is list
+                    && itens.size() >= 1
+                    && itens.size() <= 5
+                    && itemValido(itens[0])
+                    && (itens.size() < 2 || itemValido(itens[1]))
+                    && (itens.size() < 3 || itemValido(itens[2]))
+                    && (itens.size() < 4 || itemValido(itens[3]))
+                    && (itens.size() < 5 || itemValido(itens[4]));
+            }
+
+            // Calcula o subtotal de um item
+            function subtotal(itens, indice) {
+
+                return itens.size() > indice
+                    ? itens[indice].precoCentavos
+                        * itens[indice].quantidade
+                    : 0;
+            }
+
+            // Calcula o valor correto do pedido
+            function calcularTotal(itens) {
+
+                return subtotal(itens, 0)
+                    + subtotal(itens, 1)
+                    + subtotal(itens, 2)
+                    + subtotal(itens, 3)
+                    + subtotal(itens, 4);
+            }
+
+            // Valida as informações da compra
+            function pedidoValido(pedido) {
+
+                return pedido.keys().hasAll([
+                        'clienteId',
+                        'itens',
+                        'totalCentavos',
+                        'status',
+                        'recebimento',
+                        'pagamento',
+                        'criadoEm'
+                    ])
+
+                    && pedido.keys().hasOnly([
+                        'clienteId',
+                        'itens',
+                        'totalCentavos',
+                        'status',
+                        'recebimento',
+                        'pagamento',
+                        'statusPagamento',
+                        'criadoEm'
+                    ])
+
+                    && pedido.clienteId == request.auth.uid
+
+                    && pedido.status == 'pendente'
+
+                    && pedido.recebimento == 'retirada'
+
+                    // Valida a forma e a situação do pagamento
+                    && (
+                        (
+                            pedido.pagamento == 'na-retirada'
+                            && !('statusPagamento' in pedido)
+                        )
+                        ||
+                        (
+                            pedido.pagamento == 'pix'
+                            && pedido.statusPagamento == 'pendente'
+                            && pedidoId.matches('^[A-Za-z0-9]{1,25}$')
+                        )
+                    )
+
+                    && pedido.criadoEm == request.time
+
+                    && pedido.totalCentavos is int
+
+                    && validarItens(pedido.itens)
+
+                    && pedido.totalCentavos == calcularTotal(pedido.itens);
+            }
+
+            // Clientes consultam seus próprios pedidos
+            // Administradores consultam todos
+            allow read: if (
+                autenticado()
+                && resource.data.clienteId == request.auth.uid
+            ) || administrador();
+
+            // Permite criar somente pedidos validados
+            allow create: if autenticado()
+                && pedidoValido(request.resource.data);
+
+           // Somente administradores podem atualizar pedidos
+            allow update: if administrador()
+
+                && request.resource.data.keys().hasOnly([
+                    'clienteId',
+                    'itens',
+                    'totalCentavos',
+                    'status',
+                    'recebimento',
+                    'pagamento',
+                    'statusPagamento',
+                    'criadoEm'
+                ])
+
+                // Protege os dados originais do pedido
+                && request.resource.data.clienteId == resource.data.clienteId
+                && request.resource.data.itens == resource.data.itens
+                && request.resource.data.totalCentavos == resource.data.totalCentavos
+                && request.resource.data.recebimento == resource.data.recebimento
+                && request.resource.data.pagamento == resource.data.pagamento
+                && request.resource.data.criadoEm == resource.data.criadoEm
+                
+                // Preserva a configuração de visibilidade do cliente
+                && request.resource.data.get('ocultoCliente', false)
+                    == resource.data.get('ocultoCliente', false)
+
+                // Valida a situação do pedido
+                && request.resource.data.status in [
+                    'pendente',
+                    'em_preparo',
+                    'pronto',
+                    'concluido',
+                    'cancelado'
+                ]
+
+                // Valida alterações relacionadas ao pagamento
+                && (
+                    (
+                        resource.data.pagamento == 'na-retirada'
+                        && !('statusPagamento' in resource.data)
+                        && !('statusPagamento' in request.resource.data)
+                    )
+                    ||
+                    (
+                        resource.data.pagamento == 'pix'
+
+                        && resource.data.statusPagamento in [
+                            'pendente',
+                            'confirmado'
+                        ]
+
+                        && request.resource.data.statusPagamento in [
+                            'pendente',
+                            'confirmado'
+                        ]
+
+                        // Impede reverter um pagamento confirmado
+                        && (
+                            resource.data.statusPagamento == 'pendente'
+                            || request.resource.data.statusPagamento == 'confirmado'
+                        )
+
+                        // Impede avançar pedidos Pix ainda não pagos
+                        && (
+                            request.resource.data.statusPagamento == 'confirmado'
+                            || request.resource.data.status in [
+                                'pendente',
+                                'cancelado'
+                            ]
+                        )
+                    )
+                );
+
+            // Permite ao cliente ocultar seus próprios pedidos concluídos
+            allow update: if proprietario(resource.data.clienteId)
+                && resource.data.status == 'concluido'
+                && request.resource.data.ocultoCliente == true
+                && request.resource.data.diff(resource.data)
+                    .affectedKeys().hasOnly(['ocultoCliente']);            
+
+            // Impede a exclusão de pedidos
+            allow delete: if false;
+        }
+
+        // ========================================
+        // BLOQUEIO DE COLEÇÕES NÃO AUTORIZADAS
+        // ========================================
+
+        match /{document=**} {
+            allow read, write: if false;
+        }
+    }
+}
