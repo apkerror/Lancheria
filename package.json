@@ -1,0 +1,27 @@
+{
+  "name": "lancheria",
+  "version": "1.0.0",
+  "description": "Sistema web de venda de lanches desenvolvido como projeto acadêmico, com uma experiência de compra moderna, elegante e responsiva.",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apkerror/Lancheria.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/apkerror/Lancheria/issues"
+  },
+  "homepage": "https://github.com/apkerror/Lancheria#readme",
+  "devDependencies": {
+    "cypress": "^16.6.0"
+  }
+}
