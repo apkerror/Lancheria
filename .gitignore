@@ -1,0 +1,11 @@
+# Dependências do Node.js
+node_modules/
+
+# Arquivos gerados pelo Cypress
+cypress/screenshots/
+cypress/videos/
+
+# Variáveis de ambiente e configurações privadas
+.env
+.env.*
+cypress.env.json
