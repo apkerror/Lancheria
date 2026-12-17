@@ -139,6 +139,15 @@ async function consultarPedidos(usuario, administrador) {
 
 function renderizarPedidos(pedidos, administrador) {
 
+        // Oculta pedidos finalizados removidos pelo administrador
+    if (administrador) {
+
+        pedidos = pedidos.filter(pedido =>
+            pedido.ocultoAdmin !== true ||
+            !["concluido", "cancelado"].includes(pedido.status)
+        );
+    }
+
         // Oculta pedidos concluídos removidos pelo cliente
     if (!administrador) {
         pedidos = pedidos.filter(pedido =>
@@ -380,6 +389,74 @@ function renderizarPedidos(pedidos, administrador) {
 
             seletor.value = pedido.status;
 
+            // Permite remover pedidos finalizados do painel
+            const botaoArquivar = criarBotao(
+                "Remover do painel",
+                async () => {
+
+                    // Impede remover pedidos em andamento
+                    if (seletor.disabled ||
+                        !["concluido", "cancelado"].includes(pedido.status)) {
+                        return;
+                    }
+
+                    // Solicita confirmação do administrador
+                    const confirmar = window.confirm(
+                        "Deseja remover este pedido do painel administrativo?"
+                    );
+
+                    if (!confirmar) return;
+
+                    const versao = versaoSessao;
+
+                    botaoArquivar.disabled = true;
+                    seletor.disabled = true;
+
+                    try {
+
+                        // Preserva o pedido no banco de dados
+                        await updateDoc(
+                            doc(db, "pedidos", pedido.id),
+                            { ocultoAdmin: true }
+                        );
+
+                        if (versao !== versaoSessao) return;
+
+                        pedido.ocultoAdmin = true;
+
+                        // Remove o pedido da interface
+                        card.remove();
+
+                        if (listaPedidos.childElementCount === 0) {
+
+                            listaPedidos.textContent =
+                                "Nenhum pedido encontrado.";
+                        }
+
+                    } catch (erro) {
+
+                        console.error("Erro ao remover pedido:", erro);
+
+                        if (versao !== versaoSessao) return;
+
+                        exibirMensagem(
+                            "Não foi possível remover o pedido.",
+                            "erro"
+                        );
+
+                    } finally {
+
+                        botaoArquivar.disabled = false;
+                        seletor.disabled = false;
+                    }
+                },
+                "btn-remover-pedido"
+            );
+
+            // Exibe o botão somente em pedidos finalizados
+            botaoArquivar.hidden =
+                !["concluido", "cancelado"].includes(pedido.status);
+
             // Mostra o resultado da gravação no próprio pedido
             const feedback = criarElemento(
                 "p",
@@ -441,6 +518,11 @@ function renderizarPedidos(pedidos, administrador) {
 
                     // Atualiza a exibição somente após salvar
                     pedido.status = novoStatus;
+
+                    // Atualiza a disponibilidade do botão de remoção
+                    botaoArquivar.hidden =
+                        !["concluido", "cancelado"].includes(novoStatus);
+                        
                     status.textContent = STATUS[novoStatus];
 
                     status.classList.toggle(
@@ -488,6 +570,9 @@ function renderizarPedidos(pedidos, administrador) {
 
             acoes.append(seletor, feedback);
             card.appendChild(acoes);
+
+            // Adiciona o botão de remoção ao pedido
+            card.appendChild(botaoArquivar);
         }
 
                 // Permite remover pedidos concluídos do histórico
