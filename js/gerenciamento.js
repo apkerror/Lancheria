@@ -427,6 +427,10 @@ function renderizarPedidos(pedidos, administrador) {
                         // Remove o pedido da interface
                         card.remove();
 
+                        // Atualiza a quantidade de pedidos exibidos
+                        document.getElementById("indicador-pedidos").textContent =
+                            listaPedidos.querySelectorAll(".gerenciamento-card").length;
+
                         if (listaPedidos.childElementCount === 0) {
 
                             listaPedidos.textContent =
@@ -522,7 +526,7 @@ function renderizarPedidos(pedidos, administrador) {
                     // Atualiza a disponibilidade do botão de remoção
                     botaoArquivar.hidden =
                         !["concluido", "cancelado"].includes(novoStatus);
-                        
+
                     status.textContent = STATUS[novoStatus];
 
                     status.classList.toggle(
@@ -920,8 +924,12 @@ async function carregarAdmin(versao) {
     document.getElementById("indicador-produtos").textContent =
         produtos.length;
 
+    // Conta somente os pedidos visíveis no painel
     document.getElementById("indicador-pedidos").textContent =
-        pedidos.length;
+        pedidos.filter(pedido =>
+            pedido.ocultoAdmin !== true ||
+            !["concluido", "cancelado"].includes(pedido.status)
+        ).length;
 
     document.getElementById("indicador-pendentes").textContent =
         pedidos.filter(pedido => pedido.status === "pendente").length;
