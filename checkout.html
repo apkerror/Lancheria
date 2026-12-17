@@ -70,7 +70,6 @@
 
                     <legend>Forma de pagamento</legend>
 
-                    <!-- Pagamento presencial -->
                     <label class="opcao-pagamento">
 
                         <input
@@ -84,25 +83,55 @@
 
                     </label>
 
-                    <!-- Pagamento através do Pix -->
                     <label class="opcao-pagamento">
 
                         <input
                             type="radio"
                             name="pagamento"
                             value="pix"
-                            disabled
                         >
 
                         <span>Pix — QR Code</span>
 
                     </label>
 
-                    <p class="pagamento-aviso">
-                        Pagamento via Pix em desenvolvimento.
+                </fieldset>
+
+                <!-- Área exclusiva do pagamento Pix -->
+                <div id="area-pix" class="pix-area" hidden>
+
+                    <h3>Pagamento via Pix</h3>
+
+                    <p> 
+                        Escaneie o QR Code com o aplicativo do seu banco
+                        ou utilize o Pix Copia e Cola.
                     </p>
 
-                </fieldset>
+                    <!-- Exibição do QR Code -->
+                    <div id="pix-qrcode" class="pix-qrcode"></div>
+
+                    <label for="pix-copia-cola">
+                        Pix Copia e Cola
+                    </label>
+
+                    <textarea
+                        id="pix-copia-cola"
+                        readonly
+                        rows="3"
+                    ></textarea>
+
+                    <button
+                        type="button"
+                        id="btn-copiar-pix"
+                        class="btn-confirmar-pedido"
+                        disabled
+                    >
+                        Copiar código Pix
+                    </button>
+
+                    <p id="mensagem-pix" role="status"></p>
+
+                </div>
 
                 <a href="cardapio-carrinho.html">
                     &larr; Voltar ao carrinho
@@ -154,6 +183,13 @@
     <!-- Funcionalidades -->
     <script src="js/script.js"></script>
     <script type="module" src="js/sessao.js"></script>
+    <!-- Biblioteca para geração de QR Code -->
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+        integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    ></script>
     <script type="module" src="js/checkout.js"></script>
 
 </body>

@@ -5,6 +5,11 @@
 
 import { auth, db } from "./firebase.js";
 
+import {
+    gerarPixPedido,
+    exibirPixPedido
+} from "./pix.js";
+
 import { listarProdutosDisponiveis }
     from "./produtos-firebase.js";
 
@@ -14,7 +19,8 @@ import {
 
 import {
     collection,
-    addDoc,
+    doc,
+    setDoc,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -62,7 +68,23 @@ function atualizarBotao() {
         itensPedido.length === 0 ||
         enviando ||
         finalizado;
+
+    // Impede alterações durante o registro do pedido
+    document.querySelectorAll('input[name="pagamento"]')
+        .forEach(opcao => {
+
+            opcao.disabled = enviando || finalizado;
+
+        });
 }
+
+// Monitora a alteração da forma de pagamento
+document.querySelectorAll('input[name="pagamento"]')
+    .forEach(opcao => {
+
+        opcao.addEventListener("change", atualizarBotao);
+
+    });
 
 // ========================================
 // IDENTIFICAÇÃO DO CLIENTE
@@ -221,54 +243,117 @@ btnConfirmar.addEventListener("click", async () => {
 
     const usuario = auth.currentUser;
 
-    if (!usuario || !carregado ||
+    // Verifica se o pedido pode ser registrado
+    if (!usuario ||
+        !carregado ||
         itensPedido.length === 0 ||
-        enviando || finalizado) {
+        enviando ||
+        finalizado) {
+
+        return;
+    }
+
+    // Identifica a forma de pagamento selecionada
+    const formaPagamento = document.querySelector(
+        'input[name="pagamento"]:checked'
+    )?.value;
+
+    if (!["pix", "na-retirada"].includes(formaPagamento)) {
+
+        exibirMensagem(
+            "Selecione uma forma de pagamento.",
+            "erro"
+        );
 
         return;
     }
 
     enviando = true;
+
     atualizarBotao();
 
     btnConfirmar.textContent = "Registrando pedido...";
 
     try {
 
-        // Registra o pedido no Firestore
-        const pedido = await addDoc(
-            collection(db, "pedidos"),
-            {
-                clienteId: usuario.uid,
-                itens: itensPedido,
-                totalCentavos: totalPedido,
-                status: "pendente",
-                recebimento: "retirada",
-                pagamento: "na-retirada",
-                criadoEm: serverTimestamp()
-            }
-        );
+        // Gera um identificador único para o pedido
+        const pedido = doc(collection(db, "pedidos"));
+
+        // Prepara o Pix sem exibi-lo antes da gravação
+        const codigoPix = formaPagamento === "pix"
+            ? gerarPixPedido(pedido.id, totalPedido)
+            : null;
+
+        // Informações do pedido
+        const dadosPedido = {
+
+            clienteId: usuario.uid,
+            itens: itensPedido,
+            totalCentavos: totalPedido,
+            status: "pendente",
+            recebimento: "retirada",
+            pagamento: formaPagamento,
+            criadoEm: serverTimestamp()
+
+        };
+
+        // Registra a situação inicial do pagamento Pix
+        if (formaPagamento === "pix") {
+
+            dadosPedido.statusPagamento = "pendente";
+        }
+
+        // Salva o pedido no Firestore
+        await setDoc(pedido, dadosPedido);
 
         finalizado = true;
 
-        // Limpa o carrinho somente após confirmar a gravação
+        // Limpa o carrinho após registrar o pedido
         try {
+
             localStorage.removeItem(CHAVE_CARRINHO);
+
         } catch (erro) {
+
             console.error("Erro ao limpar carrinho:", erro);
         }
 
-        exibirMensagem(
-            `Pedido realizado com sucesso! Código: ${pedido.id}`,
-            "sucesso"
-        );
+        btnConfirmar.textContent = "Pedido registrado";
 
-        btnConfirmar.textContent = "Pedido confirmado";
+        if (formaPagamento === "pix") {
+
+            exibirMensagem(
+                `Pedido registrado! Código: ${pedido.id}. Aguardando pagamento.`,
+                "sucesso"
+            );
+
+            // Exibe o Pix somente após salvar o pedido
+            try {
+
+                exibirPixPedido(codigoPix);
+
+            } catch (erro) {
+
+                exibirMensagem(
+                    "Pedido registrado, mas não foi possível exibir o Pix.",
+                    "erro"
+                );
+
+                console.error(erro);
+            }
+
+        } else {
+
+            exibirMensagem(
+                `Pedido realizado com sucesso! Código: ${pedido.id}`,
+                "sucesso"
+            );
+        }
 
     } catch (erro) {
 
         exibirMensagem(
-            "Não foi possível registrar o pedido. Confira os produtos e tente novamente.",
+            erro.message || "Não foi possível registrar o pedido.",
             "erro"
         );
 
@@ -279,6 +364,7 @@ btnConfirmar.addEventListener("click", async () => {
     } finally {
 
         enviando = false;
+
         atualizarBotao();
     }
 });

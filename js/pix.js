@@ -111,3 +111,89 @@ export function gerarCodigoPix({
     // Anexa o verificador de integridade
     return codigo + calcularCRC16(codigo);
 }
+
+// ========================================
+// CONFIGURAÇÃO DO PIX
+// ========================================
+
+const PIX_CONFIG = {
+    chave: "kenkurusaka@gmail.com",
+    nome: "BRASA NOBRE",
+    cidade: "Porto Alegre"
+};
+
+// Gera o Pix utilizando o identificador do pedido
+export function gerarPixPedido(idPedido, valorCentavos) {
+
+    if (!PIX_CONFIG.chave || !PIX_CONFIG.cidade) {
+        throw new Error("Pagamento Pix não configurado.");
+    }
+
+    return gerarCodigoPix({
+        chave: PIX_CONFIG.chave,
+        nome: PIX_CONFIG.nome,
+        cidade: PIX_CONFIG.cidade,
+        valorCentavos: valorCentavos,
+        identificador: idPedido
+    });
+}
+
+// ========================================
+// EXIBIÇÃO DO QR CODE REAL
+// ========================================
+
+export function exibirPixPedido(codigo) {
+
+    const area = document.getElementById("area-pix");
+    const qrCode = document.getElementById("pix-qrcode");
+    const campo = document.getElementById("pix-copia-cola");
+    const btnCopiar = document.getElementById("btn-copiar-pix");
+    const mensagem = document.getElementById("mensagem-pix");
+
+    area.hidden = false;
+
+    qrCode.replaceChildren();
+
+    campo.value = codigo;
+    btnCopiar.disabled = false;
+
+    // Gera o QR Code
+    try {
+
+        new window.QRCode(qrCode, {
+            text: codigo,
+            width: 220,
+            height: 220,
+            colorDark: "#000000",
+            colorLight: "#FFFFFF",
+            correctLevel: window.QRCode.CorrectLevel.M
+        });
+
+        mensagem.textContent = "Aguardando pagamento.";
+
+    } catch (erro) {
+
+        mensagem.textContent =
+            "Utilize o Pix Copia e Cola para pagar.";
+
+        console.error("Erro ao gerar QR Code:", erro);
+    }
+
+    // Permite copiar o código Pix
+    btnCopiar.onclick = async () => {
+
+        try {
+
+            await navigator.clipboard.writeText(codigo);
+
+            mensagem.textContent = "Código Pix copiado!";
+
+        } catch (erro) {
+
+            campo.select();
+
+            mensagem.textContent =
+                "Selecione e copie o código manualmente.";
+        }
+    };
+}

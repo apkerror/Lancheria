@@ -188,6 +188,7 @@ service cloud.firestore {
                         'pagamento',
                         'criadoEm'
                     ])
+
                     && pedido.keys().hasOnly([
                         'clienteId',
                         'itens',
@@ -195,15 +196,36 @@ service cloud.firestore {
                         'status',
                         'recebimento',
                         'pagamento',
+                        'statusPagamento',
                         'criadoEm'
                     ])
+
                     && pedido.clienteId == request.auth.uid
+
                     && pedido.status == 'pendente'
+
                     && pedido.recebimento == 'retirada'
-                    && pedido.pagamento == 'na-retirada'
+
+                    // Valida a forma e a situação do pagamento
+                    && (
+                        (
+                            pedido.pagamento == 'na-retirada'
+                            && !('statusPagamento' in pedido)
+                        )
+                        ||
+                        (
+                            pedido.pagamento == 'pix'
+                            && pedido.statusPagamento == 'pendente'
+                            && pedidoId.matches('^[A-Za-z0-9]{1,25}$')
+                        )
+                    )
+
                     && pedido.criadoEm == request.time
+
                     && pedido.totalCentavos is int
+
                     && validarItens(pedido.itens)
+
                     && pedido.totalCentavos == calcularTotal(pedido.itens);
             }
 
@@ -218,10 +240,9 @@ service cloud.firestore {
             allow create: if autenticado()
                 && pedidoValido(request.resource.data);
 
-            // Somente administradores podem atualizar o status
+           // Somente administradores podem atualizar pedidos
             allow update: if administrador()
 
-                // Impede a inclusão de campos não autorizados
                 && request.resource.data.keys().hasOnly([
                     'clienteId',
                     'itens',
@@ -229,6 +250,7 @@ service cloud.firestore {
                     'status',
                     'recebimento',
                     'pagamento',
+                    'statusPagamento',
                     'criadoEm'
                 ])
 
@@ -240,14 +262,54 @@ service cloud.firestore {
                 && request.resource.data.pagamento == resource.data.pagamento
                 && request.resource.data.criadoEm == resource.data.criadoEm
 
-                // Permite somente os status válidos
+                // Valida a situação do pedido
                 && request.resource.data.status in [
                     'pendente',
                     'em_preparo',
                     'pronto',
                     'concluido',
                     'cancelado'
-                ];
+                ]
+
+                // Valida alterações relacionadas ao pagamento
+                && (
+                    (
+                        resource.data.pagamento == 'na-retirada'
+                        && !('statusPagamento' in resource.data)
+                        && !('statusPagamento' in request.resource.data)
+                    )
+                    ||
+                    (
+                        resource.data.pagamento == 'pix'
+
+                        && resource.data.statusPagamento in [
+                            'pendente',
+                            'confirmado'
+                        ]
+
+                        && request.resource.data.statusPagamento in [
+                            'pendente',
+                            'confirmado'
+                        ]
+
+                        // Impede reverter um pagamento confirmado
+                        && (
+                            resource.data.statusPagamento == 'pendente'
+                            || request.resource.data.statusPagamento == 'confirmado'
+                        )
+
+                        // Impede avançar pedidos Pix ainda não pagos
+                        && (
+                            request.resource.data.statusPagamento == 'confirmado'
+                            || request.resource.data.status in [
+                                'pendente',
+                                'cancelado'
+                            ]
+                        )
+                    )
+                );
+
+                        
 
             // Impede a exclusão de pedidos
             allow delete: if false;

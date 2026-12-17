@@ -202,3 +202,69 @@
         padding: 25px 20px;
     }
 }
+
+/* ========================================
+   PAGAMENTO VIA PIX
+======================================== */
+
+.pix-area {
+    background-color: var(--cor-fundo);
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.pix-area[hidden] {
+    display: none;
+}
+
+.pix-area h3 {
+    color: var(--cor-secundaria);
+    margin-bottom: 10px;
+}
+
+.pix-area p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Fundo branco para facilitar a leitura */
+.pix-qrcode {
+    background-color: #FFFFFF;
+    width: fit-content;
+    max-width: 100%;
+    padding: 16px;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+
+.pix-qrcode:empty {
+    display: none;
+}
+
+.pix-qrcode img,
+.pix-qrcode canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Código Pix Copia e Cola */
+#pix-copia-cola {
+    width: 100%;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    border: 1px solid #444444;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 12px 0;
+    font-size: 12px;
+    resize: none;
+    overflow-wrap: anywhere;
+}
+
+#mensagem-pix {
+    color: var(--cor-secundaria);
+    margin-top: 12px;
+}

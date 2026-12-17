@@ -4,6 +4,8 @@
 
 import { auth, db } from "./firebase.js";
 
+import { gerarPixPedido } from "./pix.js";
+
 import {
     onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -214,11 +216,133 @@ function renderizarPedidos(pedidos, administrador) {
                 "p",
                 "Retirada no estabelecimento"
             ),
+            // Exibe a forma e a situação do pagamento
             criarElemento(
                 "p",
-                "Pagamento na retirada"
+                pedido.pagamento === "pix"
+                    ? pedido.statusPagamento === "confirmado"
+                        ? "Pix — Pagamento confirmado"
+                        : "Pix — Aguardando pagamento"
+                    : "Pagamento na retirada"
             )
         );
+
+            // ========================================
+            // GERENCIAMENTO DO PAGAMENTO PIX
+            // ========================================
+
+            if (pedido.pagamento === "pix" &&
+                pedido.statusPagamento === "pendente" &&
+                pedido.status !== "cancelado") {
+
+                if (administrador) {
+
+                    // Confirmação exclusiva do administrador
+                    const botaoPix = criarBotao(
+                        "Confirmar recebimento do Pix",
+
+                        async () => {
+
+                            const versao = versaoSessao;
+
+                            // Solicita a confirmação do recebimento
+                            const confirmar = window.confirm(
+                                `Você verificou no banco o recebimento de ${
+                                    formatarPreco(pedido.totalCentavos)
+                                } referente ao pedido ${pedido.id}?`
+                            );
+
+                            if (!confirmar) return;
+
+                            botaoPix.disabled = true;
+
+                            try {
+
+                                // Registra a confirmação no Firestore
+                                await updateDoc(
+                                    doc(db, "pedidos", pedido.id),
+                                    {
+                                        statusPagamento: "confirmado"
+                                    }
+                                );
+
+                                if (versao !== versaoSessao) return;
+
+                                // Atualiza os dados exibidos
+                                pedido.statusPagamento = "confirmado";
+
+                                renderizarPedidos(pedidos, true);
+
+                                exibirMensagem(
+                                    "Pagamento Pix confirmado com sucesso.",
+                                    "sucesso"
+                                );
+
+                            } catch (erro) {
+
+                                exibirMensagem(
+                                    "Não foi possível confirmar o pagamento.",
+                                    "erro"
+                                );
+
+                                console.error(
+                                    "Erro ao confirmar Pix:",
+                                    erro
+                                );
+
+                            } finally {
+
+                                botaoPix.disabled = false;
+                            }
+                        }
+                    );
+
+                    card.appendChild(botaoPix);
+
+                } else {
+
+                    // Permite recuperar o Pix pelo histórico do cliente
+                    const botaoPix = criarBotao(
+                        "Copiar Pix para pagamento",
+
+                        async () => {
+
+                            try {
+
+                                const codigo = gerarPixPedido(
+                                    pedido.id,
+                                    pedido.totalCentavos
+                                );
+
+                                try {
+
+                                    await navigator.clipboard.writeText(codigo);
+
+                                    botaoPix.textContent = "Código Pix copiado!";
+
+                                } catch (erro) {
+
+                                    window.prompt(
+                                        "Copie o código Pix:",
+                                        codigo
+                                    );
+                                }
+
+                            } catch (erro) {
+
+                                exibirMensagem(
+                                    "Não foi possível recuperar o Pix.",
+                                    "erro"
+                                );
+
+                                console.error(erro);
+                            }
+                        }
+                    );
+
+                    card.appendChild(botaoPix);
+                }
+            }
 
         // ========================================
         // CONTROLES EXCLUSIVOS DO ADMINISTRADOR
@@ -264,6 +388,19 @@ function renderizarPedidos(pedidos, administrador) {
                 const versao = versaoSessao;
                 const novoStatus = seletor.value;
                 const statusAnterior = pedido.status;
+
+                // Impede o avanço de pedidos Pix ainda não pagos
+                if (pedido.pagamento === "pix" &&
+                    pedido.statusPagamento !== "confirmado" &&
+                    !["pendente", "cancelado"].includes(novoStatus)) {
+
+                    seletor.value = statusAnterior;
+
+                    feedback.textContent =
+                        "Confirme o recebimento do Pix antes de avançar o pedido.";
+
+                    return;
+                }
 
                 // Impede alterações inválidas ou desnecessárias
                 if (!Object.hasOwn(STATUS, novoStatus) ||
