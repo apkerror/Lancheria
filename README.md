@@ -64,4 +64,4 @@ O projeto utiliza Git-flow, commits incrementais e integração entre branches.
 
 ## Status
 
-Projeto em desenvolvimento.
+Projeto finalizado, com possíveis alterações futuras.
