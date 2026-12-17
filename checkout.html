@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finalizar Pedido | Brasa Nobre</title>
+
+    <link rel="icon" type="image/svg+xml"
+          href="assets/imagens/logo-brasa-nobre.svg">
+
+    <!-- Estilização da página -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+
+<body>
+
+    <a href="#conteudo-principal" class="pular-conteudo">
+        Pular para o conteúdo
+    </a>
+
+    <!-- Cabeçalho compartilhado -->
+    <header id="cabecalho-site" class="cabecalho"></header>
+
+    <!-- Conteúdo principal -->
+    <main id="conteudo-principal"
+          class="pagina-checkout"
+          tabindex="-1">
+
+        <section class="checkout-apresentacao">
+
+            <span>FINALIZAÇÃO DA COMPRA</span>
+
+            <h1>Finalizar pedido</h1>
+
+            <p>Confira os produtos antes de confirmar sua compra.</p>
+
+        </section>
+
+        <div class="checkout-layout">
+
+            <!-- Informações do cliente -->
+            <section class="checkout-card">
+
+                <h2>Dados do cliente</h2>
+
+                <p id="checkout-cliente">
+                    Verificando autenticação...
+                </p>
+
+                <a id="checkout-login"
+                   href="cadastro-login.html"
+                   hidden>
+                    Entrar na minha conta
+                </a>
+
+                <div class="checkout-informacao">
+
+                    <h3>Forma de recebimento</h3>
+
+                    <p>Retirada no estabelecimento</p>
+
+                </div>
+
+                <!-- Formas de pagamento -->
+                <fieldset class="checkout-informacao checkout-pagamento">
+
+                    <legend>Forma de pagamento</legend>
+
+                    <label class="opcao-pagamento">
+
+                        <input
+                            type="radio"
+                            name="pagamento"
+                            value="na-retirada"
+                            checked
+                        >
+
+                        <span>Pagamento na retirada</span>
+
+                    </label>
+
+                    <label class="opcao-pagamento">
+
+                        <input
+                            type="radio"
+                            name="pagamento"
+                            value="pix"
+                        >
+
+                        <span>Pix — QR Code</span>
+
+                    </label>
+
+                </fieldset>
+
+                <!-- Área exclusiva do pagamento Pix -->
+                <div id="area-pix" class="pix-area" hidden>
+
+                    <h3>Pagamento via Pix</h3>
+
+                    <p> 
+                        Escaneie o QR Code com o aplicativo do seu banco
+                        ou utilize o Pix Copia e Cola.
+                    </p>
+
+                    <!-- Exibição do QR Code -->
+                    <div id="pix-qrcode" class="pix-qrcode"></div>
+
+                    <label for="pix-copia-cola">
+                        Pix Copia e Cola
+                    </label>
+
+                    <textarea
+                        id="pix-copia-cola"
+                        readonly
+                        rows="3"
+                    ></textarea>
+
+                    <button
+                        type="button"
+                        id="btn-copiar-pix"
+                        class="btn-confirmar-pedido"
+                        disabled
+                    >
+                        Copiar código Pix
+                    </button>
+
+                    <p id="mensagem-pix" role="status"></p>
+
+                </div>
+
+                <a href="cardapio-carrinho.html">
+                    &larr; Voltar ao carrinho
+                </a>
+
+            </section>
+
+            <!-- Resumo da compra -->
+            <section class="checkout-card">
+
+                <h2>Resumo do pedido</h2>
+
+                <div id="checkout-itens">
+                    Carregando produtos...
+                </div>
+
+                <div class="checkout-total">
+
+                    <strong>Total</strong>
+
+                    <strong id="checkout-total">
+                        R$ 0,00
+                    </strong>
+
+                </div>
+
+                <button type="button"
+                        id="btn-confirmar-pedido"
+                        class="btn-confirmar-pedido"
+                        disabled>
+
+                    Confirmar pedido
+
+                </button>
+
+                <!-- Mensagens de sucesso e erro -->
+                <p id="mensagem-checkout"
+                   role="status"></p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Rodapé compartilhado -->
+    <footer id="rodape-site" class="rodape"></footer>
+
+    <!-- Funcionalidades -->
+    <script src="js/script.js"></script>
+    <script type="module" src="js/sessao.js"></script>
+    <!-- Biblioteca para geração de QR Code -->
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+        integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    ></script>
+    <script type="module" src="js/checkout.js"></script>
+
+</body>
+
+</html>
