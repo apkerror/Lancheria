@@ -242,7 +242,7 @@ service cloud.firestore {
             allow create: if autenticado()
                 && pedidoValido(request.resource.data);
 
-           // Somente administradores podem atualizar pedidos
+            // Somente administradores podem atualizar pedidos
             allow update: if administrador()
 
                 && request.resource.data.keys().hasOnly([
@@ -253,7 +253,7 @@ service cloud.firestore {
                     'recebimento',
                     'pagamento',
                     'statusPagamento',
-                    'criadoEm'
+                    'criadoEm',
                     'ocultoCliente',
                     'ocultoAdmin'
                 ])
