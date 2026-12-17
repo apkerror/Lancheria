@@ -22,6 +22,7 @@ O projeto utiliza a identidade visual Black & Gold, integração com Firebase e 
 
 ## Tecnologias
 
+- Cypress
 - HTML5 e CSS3
 - JavaScript
 - Firebase Authentication
@@ -62,6 +63,16 @@ O projeto utiliza a identidade visual Black & Gold, integração com Firebase e 
 - `feature/firebase`: autenticação e banco de dados.
 - `feature/testes-frontend`: testes e validações.
 - `feature/pagamento-pix`: integração do pagamento Pix.
+
+## Testes Front-End
+
+Foram implementados nove testes automatizados
+com Cypress, todos aprovados.
+
+Os testes abrangem cardápio, carrinho, responsividade
+mobile, validação de formulários e controle de acesso.
+
+[Relatório de testes](tests/relatorio-cypress.md)
 
 ## Status
 
