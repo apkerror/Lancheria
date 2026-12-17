@@ -25,6 +25,109 @@ function formatarPreco(valor) {
 // Localiza o container do cardápio
 const listaProdutos = document.getElementById("lista-produtos");
 
+// Ordem de apresentação das categorias
+const ORDEM_CATEGORIAS = [
+    "Combos",
+    "Lanches",
+    "Acompanhamentos",
+    "Molhos",
+    "Bebidas",
+];
+
+const filtrosCategorias =
+    document.getElementById("filtros-categorias");
+
+let categoriaSelecionada = null;
+
+// Padroniza os nomes vindos do Firebase
+function obterCategoria(produto) {
+
+    const categoria = produto.categoria?.trim() || "Outros";
+
+    const normalizada = categoria.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+    if (normalizada === "hamburgueres") return "Lanches";
+
+    return ORDEM_CATEGORIAS.find(
+        item => item.toLowerCase() === normalizada
+    ) || categoria;
+}
+
+// Define a prioridade das categorias
+function compararCategorias(a, b) {
+
+    const indiceA = ORDEM_CATEGORIAS.indexOf(a);
+    const indiceB = ORDEM_CATEGORIAS.indexOf(b);
+
+    const ordemA = indiceA === -1
+        ? ORDEM_CATEGORIAS.length : indiceA;
+
+    const ordemB = indiceB === -1
+        ? ORDEM_CATEGORIAS.length : indiceB;
+
+    return ordemA - ordemB || a.localeCompare(b, "pt-BR");
+}
+
+// Define o nome exibido ao cliente
+function nomeCategoria(categoria) {
+
+    return categoria === "Lanches"
+        ? "Hambúrgueres"
+        : categoria;
+}
+
+// Cria os filtros com as categorias disponíveis
+function renderizarFiltros() {
+
+    filtrosCategorias.replaceChildren();
+
+    categoriaSelecionada = null;
+
+    // Identifica as categorias sem repetições
+    const categorias = [...new Set(
+        produtos.map(obterCategoria)
+    )].sort(compararCategorias);
+
+    [null, ...categorias].forEach(categoria => {
+
+        const botao = document.createElement("button");
+
+        botao.type = "button";
+        botao.className = "filtro-categoria";
+
+        botao.textContent = categoria === null
+            ? "Todos"
+            : nomeCategoria(categoria);
+
+        botao.setAttribute(
+            "aria-pressed",
+            String(categoria === null)
+        );
+
+        // Atualiza o cardápio quando o filtro é selecionado
+        botao.addEventListener("click", () => {
+
+            categoriaSelecionada = categoria;
+
+            filtrosCategorias
+                .querySelectorAll("button")
+                .forEach(item => {
+
+                    item.setAttribute(
+                        "aria-pressed",
+                        String(item === botao)
+                    );
+                });
+
+            renderizarProdutos();
+        });
+
+        filtrosCategorias.appendChild(botao);
+    });
+}
+
 // Exibe dinamicamente os produtos cadastrados
 function renderizarProdutos() {
 
@@ -34,8 +137,49 @@ function renderizarProdutos() {
     // Limpa o conteúdo anterior
     listaProdutos.innerHTML = "";
 
-    // Percorre todos os produtos cadastrados
-    produtos.forEach(produto => {
+        // Filtra e ordena sem alterar a lista original
+        const produtosVisiveis = produtos
+            .filter(produto =>
+                categoriaSelecionada === null ||
+                obterCategoria(produto) === categoriaSelecionada
+            )
+            .sort((a, b) =>
+                compararCategorias(
+                    obterCategoria(a),
+                    obterCategoria(b)
+                ) || a.nome.localeCompare(b.nome, "pt-BR")
+            );
+
+        // Verifica se existem produtos na categoria
+        if (produtosVisiveis.length === 0) {
+
+            listaProdutos.textContent =
+                "Nenhum produto nesta categoria.";
+
+            return;
+        }
+
+        let categoriaAnterior = null;
+
+        // Percorre os produtos selecionados
+        produtosVisiveis.forEach(produto => {
+
+            const categoriaAtual = obterCategoria(produto);
+
+            // Cria um título para cada categoria
+            if (categoriaAtual !== categoriaAnterior) {
+
+                const titulo = document.createElement("h3");
+
+                titulo.className = "titulo-categoria";
+
+                titulo.textContent =
+                    nomeCategoria(categoriaAtual);
+
+                listaProdutos.appendChild(titulo);
+
+                categoriaAnterior = categoriaAtual;
+            }
 
         // Cria o card do produto
         const card = document.createElement("article");
@@ -134,6 +278,7 @@ async function carregarProdutos() {
 
         } else {
 
+            renderizarFiltros();
             renderizarProdutos();
         }
 

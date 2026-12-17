@@ -196,3 +196,71 @@
         font-size: 22px;
     }
 }
+
+/* ========================================
+   FILTROS DE CATEGORIAS
+======================================== */
+
+.filtros-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+/* Botões de filtro */
+.filtro-categoria {
+    background-color: var(--cor-superficie);
+    color: var(--cor-secundaria);
+    border: 1px solid var(--cor-secundaria);
+    border-radius: 25px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Categoria selecionada */
+.filtro-categoria[aria-pressed="true"],
+.filtro-categoria:hover {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-primaria);
+}
+
+/* Navegação pelo teclado */
+.filtro-categoria:focus-visible {
+    outline: 2px solid var(--cor-secundaria);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   TÍTULOS DAS CATEGORIAS
+======================================== */
+
+.titulo-categoria {
+    grid-column: 1 / -1;
+    color: var(--cor-secundaria);
+    font-family: Georgia, serif;
+    font-size: 26px;
+    padding: 12px 0;
+    margin-top: 10px;
+    border-bottom: 1px solid #444444;
+}
+
+/* Responsividade dos filtros */
+@media (max-width: 480px) {
+
+    .filtros-categorias {
+        gap: 8px;
+    }
+
+    .filtro-categoria {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .titulo-categoria {
+        font-size: 22px;
+    }
+}
