@@ -223,3 +223,18 @@
         flex-direction: column;
     }
 }
+
+/* Botão de remoção do histórico de pedidos */
+.btn-gerenciamento.btn-remover-pedido {
+    margin-top: 15px;
+    background-color: transparent;
+    color: #EF6464;
+    border: 1px solid #EF6464;
+    transition: 0.3s;
+}
+
+/* Efeito ao passar o mouse */
+.btn-gerenciamento.btn-remover-pedido:not(:disabled):hover {
+    background-color: #EF6464;
+    color: #FFFFFF;
+}

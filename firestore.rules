@@ -63,7 +63,9 @@ service cloud.firestore {
                 && request.resource.data.keys().hasOnly([
                     'nome',
                     'email',
-                    'criadoEm'
+                    'statusPagamento',
+                    'criadoEm',
+                    'ocultoCliente'
                 ])
                 && request.resource.data.nome is string
                 && request.resource.data.nome.size() > 0
@@ -261,6 +263,10 @@ service cloud.firestore {
                 && request.resource.data.recebimento == resource.data.recebimento
                 && request.resource.data.pagamento == resource.data.pagamento
                 && request.resource.data.criadoEm == resource.data.criadoEm
+                
+                // Preserva a configuração de visibilidade do cliente
+                && request.resource.data.get('ocultoCliente', false)
+                    == resource.data.get('ocultoCliente', false)
 
                 // Valida a situação do pedido
                 && request.resource.data.status in [
@@ -309,7 +315,12 @@ service cloud.firestore {
                     )
                 );
 
-                        
+            // Permite ao cliente ocultar seus próprios pedidos concluídos
+            allow update: if proprietario(resource.data.clienteId)
+                && resource.data.status == 'concluido'
+                && request.resource.data.ocultoCliente == true
+                && request.resource.data.diff(resource.data)
+                    .affectedKeys().hasOnly(['ocultoCliente']);            
 
             // Impede a exclusão de pedidos
             allow delete: if false;

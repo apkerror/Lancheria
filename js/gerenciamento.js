@@ -139,6 +139,14 @@ async function consultarPedidos(usuario, administrador) {
 
 function renderizarPedidos(pedidos, administrador) {
 
+        // Oculta pedidos concluídos removidos pelo cliente
+    if (!administrador) {
+        pedidos = pedidos.filter(pedido =>
+            pedido.status !== "concluido" ||
+            pedido.ocultoCliente !== true
+        );
+    }
+
     listaPedidos.replaceChildren();
 
     if (pedidos.length === 0) {
@@ -482,7 +490,49 @@ function renderizarPedidos(pedidos, administrador) {
             card.appendChild(acoes);
         }
 
-        listaPedidos.appendChild(card);
+                // Permite remover pedidos concluídos do histórico
+                if (!administrador && pedido.status === "concluido") {
+
+                    const botaoRemover = criarBotao(
+                        "Remover do histórico",
+                        async () => {
+
+                            // Confirma a remoção do pedido
+                            const confirmar = window.confirm(
+                                "Deseja remover este pedido do seu histórico?"
+                            );
+
+                            if (!confirmar) return;
+
+                            botaoRemover.disabled = true;
+
+                            try {
+
+                                // Oculta o pedido sem excluir o registro
+                                await updateDoc(
+                                    doc(db, "pedidos", pedido.id),
+                                    { ocultoCliente: true }
+                                );
+
+                            } catch (erro) {
+
+                                console.error("Erro ao remover pedido:", erro);
+
+                                exibirMensagem(
+                                    "Não foi possível remover o pedido.",
+                                    "erro"
+                                );
+
+                                botaoRemover.disabled = false;
+                            }
+                        },
+                        "btn-remover-pedido"
+                    );
+
+                    card.appendChild(botaoRemover);
+                }
+
+                listaPedidos.appendChild(card);
     });
 }
 
